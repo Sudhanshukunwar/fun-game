@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>X &amp; Zero + Rock Paper Scissors — Sudhanshu &amp; Riya</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -465,88 +466,8 @@
         </div>
       </section>
 
-      <!-- Right Sidebar: Personal Song Player + Online/Local/AI Panel -->
+      <!-- Right Sidebar: Online/Local/AI Panel on Top + Personal Song Player -->
       <aside class="lg:col-span-5 flex flex-col gap-5">
-
-        <!-- PERSONAL SONG PLAYER CARD -->
-        <div id="musicPlayerCard" class="sleek-card rounded-3xl p-5 flex flex-col gap-3.5 border-rose-400/20">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 via-violet-500/20 to-rose-500/25 border border-white/15 flex items-center justify-center shrink-0">
-                <div id="eqVisualizer" class="flex items-end gap-0.5 h-5">
-                  <span class="eq-bar eq-bar-1"></span>
-                  <span class="eq-bar eq-bar-2"></span>
-                  <span class="eq-bar eq-bar-3"></span>
-                  <span class="eq-bar eq-bar-4"></span>
-                </div>
-              </div>
-              <div class="min-w-0">
-                <h3 class="font-display text-sm sm:text-base font-bold text-white leading-tight">Our Personal Song</h3>
-                <p id="nowPlayingTitle" class="text-xs text-zinc-400 truncate mt-0.5">Pick your song or play a chill vibe</p>
-              </div>
-            </div>
-
-            <label for="personalSongInput" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-bold transition shadow">
-              + Add Song
-            </label>
-            <input id="personalSongInput" type="file" accept="audio/*" multiple class="hidden" />
-          </div>
-
-          <!-- Hidden HTML5 Audio Element -->
-          <audio id="personalAudioEl" preload="metadata"></audio>
-
-          <!-- Progress / Seek Bar -->
-          <div class="flex flex-col gap-1">
-            <input id="songSeekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress"
-              class="w-full accent-sky-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
-            <div class="flex items-center justify-between text-[11px] text-zinc-400">
-              <span id="songCurrentTime">0:00</span>
-              <span id="songDurationTime">0:00</span>
-            </div>
-          </div>
-
-          <!-- Transport Controls + Volume -->
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-1.5">
-              <button id="prevTrackBtn" type="button" title="Previous Track" aria-label="Previous Track"
-                class="w-8 h-8 rounded-xl bg-zinc-900 border border-white/12 hover:border-white/30 text-zinc-200 flex items-center justify-center text-xs transition">
-                ⏮
-              </button>
-              <button id="playPauseSongBtn" type="button" aria-label="Play or Pause Song"
-                class="h-9 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-rose-400 hover:brightness-110 text-black font-bold text-xs flex items-center gap-1.5 transition">
-                <span id="playPauseIcon">▶</span>
-                <span id="playPauseLabel">Play</span>
-              </button>
-              <button id="nextTrackBtn" type="button" title="Next Track" aria-label="Next Track"
-                class="w-8 h-8 rounded-xl bg-zinc-900 border border-white/12 hover:border-white/30 text-zinc-200 flex items-center justify-center text-xs transition">
-                ⏭
-              </button>
-              <button id="loopSongBtn" type="button" title="Toggle Loop" aria-label="Toggle Loop"
-                class="h-8 px-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-semibold transition">
-                🔁 Loop
-              </button>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs text-zinc-400">🔉</span>
-              <input id="songVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Music Volume"
-                class="w-20 accent-rose-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
-            </div>
-          </div>
-
-          <!-- Built-in Vibes + Uploaded Personal Tracks -->
-          <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-zinc-400">Quick Vibes &amp; Your Songs</span>
-              <button id="shareSongChatBtn" type="button" class="hidden text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition">
-                Share in Chat ↗
-              </button>
-            </div>
-            <div id="trackListContainer" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto chat-scroll">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
 
         <!-- ONLINE PANEL -->
         <div id="onlinePanel" class="sleek-card rounded-3xl p-5 flex flex-col gap-4">
@@ -680,6 +601,10 @@
             <p class="text-xs text-zinc-400 mt-0.5">Warm up anytime against Easy, Medium, or Unbeatable AI.</p>
           </div>
 
+          <div id="aiRpsNote" class="hidden rounded-2xl bg-black/55 border border-white/10 p-3.5 text-xs text-zinc-300 leading-relaxed">
+            Playing <strong class="text-white">Rock Paper Scissors vs AI</strong> — pick Rock, Paper, or Scissors on the board to reveal each round!
+          </div>
+          <div id="aiXZeroControls" class="flex flex-col gap-4">
           <div>
             <span class="block text-xs font-semibold text-zinc-300 mb-2">Difficulty</span>
             <div class="grid grid-cols-3 gap-1.5 bg-black/60 p-1 rounded-xl border border-white/10">
@@ -696,7 +621,89 @@
               <button type="button" data-side="O" class="ai-side-btn py-2 rounded-xl text-xs font-bold bg-black/60 text-zinc-300 border border-white/12 hover:border-rose-400/40 transition">Play as 0 (Second)</button>
             </div>
           </div>
+          </div>
         </div>
+
+        <!-- PERSONAL SONG PLAYER CARD -->
+        <div id="musicPlayerCard" class="sleek-card rounded-3xl p-5 flex flex-col gap-3.5 border-rose-400/20">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 via-violet-500/20 to-rose-500/25 border border-white/15 flex items-center justify-center shrink-0">
+                <div id="eqVisualizer" class="flex items-end gap-0.5 h-5">
+                  <span class="eq-bar eq-bar-1"></span>
+                  <span class="eq-bar eq-bar-2"></span>
+                  <span class="eq-bar eq-bar-3"></span>
+                  <span class="eq-bar eq-bar-4"></span>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-display text-sm sm:text-base font-bold text-white leading-tight">Our Personal Song</h3>
+                <p id="nowPlayingTitle" class="text-xs text-zinc-400 truncate mt-0.5">Pick your song or play a chill vibe</p>
+              </div>
+            </div>
+
+            <label for="personalSongInput" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-bold transition shadow">
+              + Add Song
+            </label>
+            <input id="personalSongInput" type="file" accept="audio/*" multiple class="hidden" />
+          </div>
+
+          <!-- Hidden HTML5 Audio Element -->
+          <audio id="personalAudioEl" preload="metadata"></audio>
+
+          <!-- Progress / Seek Bar -->
+          <div class="flex flex-col gap-1">
+            <input id="songSeekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress"
+              class="w-full accent-sky-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+            <div class="flex items-center justify-between text-[11px] text-zinc-400">
+              <span id="songCurrentTime">0:00</span>
+              <span id="songDurationTime">0:00</span>
+            </div>
+          </div>
+
+          <!-- Transport Controls + Volume -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <button id="prevTrackBtn" type="button" title="Previous Track" aria-label="Previous Track"
+                class="w-8 h-8 rounded-xl bg-zinc-900 border border-white/12 hover:border-white/30 text-zinc-200 flex items-center justify-center text-xs transition">
+                ⏮
+              </button>
+              <button id="playPauseSongBtn" type="button" aria-label="Play or Pause Song"
+                class="h-9 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-rose-400 hover:brightness-110 text-black font-bold text-xs flex items-center gap-1.5 transition">
+                <span id="playPauseIcon">▶</span>
+                <span id="playPauseLabel">Play</span>
+              </button>
+              <button id="nextTrackBtn" type="button" title="Next Track" aria-label="Next Track"
+                class="w-8 h-8 rounded-xl bg-zinc-900 border border-white/12 hover:border-white/30 text-zinc-200 flex items-center justify-center text-xs transition">
+                ⏭
+              </button>
+              <button id="loopSongBtn" type="button" title="Toggle Loop" aria-label="Toggle Loop"
+                class="h-8 px-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-semibold transition">
+                🔁 Loop
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-zinc-400">🔉</span>
+              <input id="songVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Music Volume"
+                class="w-20 accent-rose-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Built-in Vibes + Uploaded Personal Tracks -->
+          <div class="flex flex-col gap-2 pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-zinc-400">Quick Vibes &amp; Your Songs</span>
+              <button id="shareSongChatBtn" type="button" class="hidden text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition">
+                Share in Chat ↗
+              </button>
+            </div>
+            <div id="trackListContainer" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto chat-scroll">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
       </aside>
     </div>
 
@@ -709,7 +716,10 @@
             <div class="text-xs font-semibold text-sky-400">Live Tracker</div>
             <h3 class="font-display text-lg font-bold text-white">Score History</h3>
           </div>
-          <span id="chronicleCount" class="text-xs text-zinc-400">0 Rounds Played</span>
+          <div class="flex items-center gap-2.5">
+            <span id="chronicleCount" class="text-xs text-zinc-400">0 Rounds Played</span>
+            <button id="clearHistoryBtn" type="button" class="text-[11px] font-semibold text-zinc-400 hover:text-white px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 transition">Clear</button>
+          </div>
         </div>
         <ul id="chronicleList" class="space-y-2 text-xs text-zinc-300 max-h-44 overflow-y-auto chat-scroll pr-1">
           <li class="text-zinc-500 py-2">No finished rounds yet — start playing to track your wins here!</li>
@@ -733,7 +743,7 @@
 
   <!-- Friendly Sleek Black Footer -->
   <footer class="border-t border-white/10 bg-black mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pb-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-white/15 flex items-center justify-center font-display font-extrabold text-xs">
           <span class="text-sky-400">X</span><span class="text-rose-400">0</span>
@@ -813,9 +823,14 @@
         connState: 'disconnected',
         rematchRequestedByMe: false,
         rematchRequestedByPeer: false,
+        peer: null,
+        peerConn: null,
+        transportMode: null, // 'p2p' | 'relay' | 'local-tab'
         bc: null,
         pollTimer: null,
-        lastPollSince: 'all',
+        joinRetryTimer: null,
+        joinTimeoutTimer: null,
+        lastPollSince: '60s',
         seenMsgIds: {},
         pingInterval: null,
         lastPingMs: null,
@@ -943,6 +958,9 @@
       const localNameOInput = document.getElementById('localNameO');
       const chronicleList = document.getElementById('chronicleList');
       const chronicleCount = document.getElementById('chronicleCount');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      const aiXZeroControls = document.getElementById('aiXZeroControls');
+      const aiRpsNote = document.getElementById('aiRpsNote');
       const toastEl = document.getElementById('toast');
 
       // Music Player DOM
@@ -1512,9 +1530,16 @@
         }
       }
 
-      // ---------- Real-Time 6-Digit Room Engine (HTTPS Relay + BroadcastChannel) ----------
+      // ---------- Dual-Transport 6-Digit Room Engine (PeerJS P2P + HTTPS Relay + BroadcastChannel) ----------
+      const PEER_ICE = {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+      };
+
       function getRoomTopic(code) {
-        return 'xzero-sr-room-' + String(code);
+        return 'xzero-sr-v2-' + String(code);
       }
 
       function cleanupPeerConnection(silent) {
@@ -1522,11 +1547,25 @@
         state.pingInterval = null;
         clearInterval(state.pollTimer);
         state.pollTimer = null;
+        clearInterval(state.joinRetryTimer);
+        state.joinRetryTimer = null;
+        clearTimeout(state.joinTimeoutTimer);
+        state.joinTimeoutTimer = null;
+
+        if (state.peerConn) {
+          try { state.peerConn.close(); } catch (e) {}
+          state.peerConn = null;
+        }
+        if (state.peer) {
+          try { state.peer.destroy(); } catch (e) {}
+          state.peer = null;
+        }
         if (state.bc) {
           try { state.bc.close(); } catch (e) {}
           state.bc = null;
         }
         state.roomCode = null;
+        state.transportMode = null;
         state.connState = 'disconnected';
         state.onlineRole = null;
         state.lastPingMs = null;
@@ -1549,77 +1588,145 @@
         });
         state.seenMsgIds[envelope.msgId] = true;
 
-        // Instant same-browser tab sync
+        // 1. Primary: PeerJS WebRTC DataChannel (instant P2P)
+        let sentViaP2P = false;
+        if (state.peerConn && state.peerConn.open) {
+          try {
+            state.peerConn.send(envelope);
+            sentViaP2P = true;
+          } catch (e) {}
+        }
+
+        // 2. Same-browser tab sync
         if (state.bc) {
           try { state.bc.postMessage(envelope); } catch (e) {}
         }
 
-        // Cross-device online sync via keyless HTTPS relay
-        const topic = getRoomTopic(state.roomCode);
-        fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
-          method: 'POST',
-          body: JSON.stringify(envelope)
-        }).catch(function () {
-          // Fallback silently to BroadcastChannel if offline
-        });
+        // 3. Fallback / Handshake HTTPS Relay (always send during handshake or if P2P not open)
+        if (!sentViaP2P || state.connState !== 'connected') {
+          const topic = getRoomTopic(state.roomCode);
+          try {
+            fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+              method: 'POST',
+              body: JSON.stringify(envelope)
+            }).catch(function () {});
+          } catch (e) {}
+        }
       }
 
-      function processIncomingEnvelope(envelope) {
+      function processIncomingEnvelope(envelope, viaTransport) {
         if (!envelope || !envelope.type) return;
         if (envelope.senderId === state.clientId) return;
         if (envelope.msgId && state.seenMsgIds[envelope.msgId]) return;
         if (envelope.msgId) state.seenMsgIds[envelope.msgId] = true;
+        if (viaTransport && !state.transportMode) state.transportMode = viaTransport;
         handlePeerMessage(envelope);
       }
 
-      function startRoomTransport(code) {
+      function attachPeerDataConn(conn) {
+        state.peerConn = conn;
+        conn.on('open', function () {
+          state.transportMode = 'p2p';
+          if (state.onlineRole === 'O' && state.connState !== 'connected') {
+            sendPeerMessage({ type: 'join_request', name: state.myName });
+          }
+        });
+        conn.on('data', function (data) {
+          if (data && typeof data === 'object') {
+            processIncomingEnvelope(data, 'p2p');
+          }
+        });
+        conn.on('close', function () {
+          if (state.transportMode === 'p2p' && state.connState === 'connected') {
+            appendChatSystem(state.peerName + ' disconnected.');
+            cleanupPeerConnection(true);
+            showToast('Opponent left the room.');
+          }
+        });
+      }
+
+      function startRoomTransport(code, role) {
         state.roomCode = code;
         state.seenMsgIds = {};
-        state.lastPollSince = String(Math.floor(Date.now() / 1000) - 3);
+        state.lastPollSince = '60s';
         const topic = getRoomTopic(code);
 
+        // Transport 1: PeerJS WebRTC P2P
+        if (typeof Peer !== 'undefined') {
+          try {
+            const peer = role === 'X'
+              ? new Peer(topic, { debug: 0, config: PEER_ICE })
+              : new Peer({ debug: 0, config: PEER_ICE });
+            state.peer = peer;
+
+            peer.on('open', function () {
+              if (role === 'O' && state.roomCode === code) {
+                const conn = peer.connect(topic, { reliable: true });
+                attachPeerDataConn(conn);
+              }
+            });
+
+            peer.on('connection', function (conn) {
+              attachPeerDataConn(conn);
+            });
+
+            peer.on('error', function () {
+              // Fall back seamlessly to HTTPS Relay + BroadcastChannel
+            });
+          } catch (e) {}
+        }
+
+        // Transport 2: BroadcastChannel (instant same-browser tabs)
         if (typeof BroadcastChannel !== 'undefined') {
           try {
             state.bc = new BroadcastChannel(topic);
             state.bc.onmessage = function (ev) {
-              processIncomingEnvelope(ev.data);
+              processIncomingEnvelope(ev.data, 'local-tab');
             };
           } catch (e) {}
         }
 
+        // Transport 3: Keyless HTTPS Relay (fixed relative since=60s window, immune to clock skew)
         clearInterval(state.pollTimer);
         const pollOnce = function () {
           if (!state.roomCode) return;
+          // Stop HTTPS polling once direct PeerJS P2P is connected
+          if (state.peerConn && state.peerConn.open && state.connState === 'connected') return;
           const url = 'https://ntfy.sh/' + encodeURIComponent(topic) + '/json?poll=1&since=' + encodeURIComponent(state.lastPollSince);
-          fetch(url).then(function (res) {
-            if (!res.ok) return '';
-            return res.text();
-          }).then(function (text) {
-            if (!text) return;
-            const lines = text.split('\n');
-            for (let i = 0; i < lines.length; i++) {
-              const line = lines[i].trim();
-              if (!line) continue;
-              try {
-                const obj = JSON.parse(line);
-                if (obj && obj.id) state.lastPollSince = obj.id;
-                if (obj && obj.event === 'message' && obj.message) {
-                  const envelope = JSON.parse(obj.message);
-                  processIncomingEnvelope(envelope);
-                }
-              } catch (e) {}
-            }
-          }).catch(function () {
-            // Network hiccup — retry on next poll
-          });
+          try {
+            fetch(url).then(function (res) {
+              if (!res.ok) return '';
+              return res.text();
+            }).then(function (text) {
+              if (!text) return;
+              const lines = text.split('\n');
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                try {
+                  const obj = JSON.parse(line);
+                  if (obj && obj.id) state.lastPollSince = obj.id;
+                  if (obj && obj.event === 'message' && obj.message) {
+                    const envelope = JSON.parse(obj.message);
+                    processIncomingEnvelope(envelope, 'relay');
+                  }
+                } catch (e) {}
+              }
+            }).catch(function () {});
+          } catch (e) {}
         };
 
         pollOnce();
-        state.pollTimer = setInterval(pollOnce, 1100);
+        state.pollTimer = setInterval(pollOnce, 1200);
       }
 
       function onRoomConnected(peerDisplayName) {
         if (state.connState === 'connected') return;
+        clearInterval(state.joinRetryTimer);
+        state.joinRetryTimer = null;
+        clearTimeout(state.joinTimeoutTimer);
+        state.joinTimeoutTimer = null;
+
         state.connState = 'connected';
         state.peerName = (peerDisplayName || (state.onlineRole === 'X' ? 'Riya' : 'Sudhanshu')).slice(0, 18);
         state.scores = { X: 0, O: 0, draw: 0 };
@@ -1728,9 +1835,9 @@
         generatedRoomCode.textContent = code;
         hostRoomBox.classList.remove('hidden');
         hostRoomBox.classList.add('flex');
-        hostWaitText.textContent = 'Waiting for Riya to enter code ' + code + '...';
-        startRoomTransport(code);
-        showToast('Room #' + code + ' created! Send this code to Riya.');
+        hostWaitText.textContent = 'Room #' + code + ' is live! Waiting for Riya...';
+        startRoomTransport(code, 'X');
+        showToast('Room #' + code + ' is ready! Send this code to Riya.');
         updateUI();
       }
 
@@ -1744,16 +1851,29 @@
         cleanupPeerConnection(true);
         state.onlineRole = 'O';
         state.connState = 'connecting';
-        joinStatusHint.textContent = 'Joining Room #' + code + '...';
+        joinStatusHint.textContent = 'Connecting to Room #' + code + '...';
+        joinStatusHint.className = 'text-[11px] text-amber-300 text-center';
         joinStatusHint.classList.remove('hidden');
-        startRoomTransport(code);
+        startRoomTransport(code, 'O');
+
+        // Send join_request immediately and retry every 2s until connected
         sendPeerMessage({ type: 'join_request', name: state.myName });
-        // Re-send join request once after 1.5s in case host poll just ticked
-        setTimeout(function () {
+        state.joinRetryTimer = setInterval(function () {
           if (state.connState === 'connecting' && state.roomCode === code) {
             sendPeerMessage({ type: 'join_request', name: state.myName });
+          } else {
+            clearInterval(state.joinRetryTimer);
+            state.joinRetryTimer = null;
           }
-        }, 1500);
+        }, 2000);
+
+        state.joinTimeoutTimer = setTimeout(function () {
+          if (state.connState === 'connecting' && state.roomCode === code) {
+            joinStatusHint.textContent = 'Still waiting for Room #' + code + '. Double-check the code and make sure the host kept the room open.';
+            joinStatusHint.className = 'text-[11px] text-rose-300 text-center';
+          }
+        }, 12000);
+
         updateUI();
       }
 
@@ -2084,6 +2204,9 @@
         xzeroArenaView.classList.toggle('flex', isXZero);
         rpsArenaView.classList.toggle('hidden', isXZero);
         rpsArenaView.classList.toggle('flex', !isXZero);
+        aiXZeroControls.classList.toggle('hidden', !isXZero);
+        aiXZeroControls.classList.toggle('flex', isXZero);
+        aiRpsNote.classList.toggle('hidden', isXZero);
 
         gameTabXZero.setAttribute('aria-selected', String(isXZero));
         gameTabRps.setAttribute('aria-selected', String(!isXZero));
@@ -2633,6 +2756,12 @@
         resetAllScores(false);
         drawBoard();
         showToast('Scores reset to 0.');
+      });
+
+      clearHistoryBtn.addEventListener('click', function () {
+        state.chronicle = [];
+        renderChronicle();
+        showToast('Score history cleared.');
       });
 
       function setLobbyTab(tab) {
