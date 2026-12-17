@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>X &amp; Zero + Rock Paper Scissors — Sudhanshu &amp; Riya</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -246,19 +247,27 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5">
       <div class="flex flex-col gap-3">
         <div>
-          <div class="text-xs font-semibold text-sky-400">2 Games in 1 Lounge</div>
+          <div class="text-xs font-semibold text-sky-400">4 Games in 1 Lounge</div>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
             Game Arena
           </h2>
         </div>
-        <div class="inline-flex bg-zinc-900 p-1 rounded-xl border border-white/10 self-start" role="tablist" aria-label="Choose Game">
+        <div class="inline-flex flex-wrap gap-1 bg-zinc-900 p-1 rounded-xl border border-white/10 self-start" role="tablist" aria-label="Choose Game">
           <button id="gameTabXZero" type="button" role="tab" aria-selected="true"
-            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-sky-400 to-rose-400 text-black shadow">
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-sky-400 to-rose-400 text-black shadow">
             X &amp; Zero
           </button>
           <button id="gameTabRps" type="button" role="tab" aria-selected="false"
-            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white">
-            ✊ Rock Paper Scissors
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white">
+            ✊ RPS
+          </button>
+          <button id="gameTabDraw" type="button" role="tab" aria-selected="false"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white">
+            🎨 Half &amp; Half
+          </button>
+          <button id="gameTabThumb" type="button" role="tab" aria-selected="false"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white">
+            👍 Thumb Fight
           </button>
         </div>
       </div>
@@ -476,6 +485,247 @@
             </p>
           </div>
         </div>
+
+        <!-- HALF & HALF DRAWING & COLORING ARENA VIEW -->
+        <div id="drawArenaView" class="hidden flex-col gap-3.5">
+          <!-- Top Bar: Mode & Template Controls -->
+          <div class="sleek-card rounded-2xl p-3.5 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base">🎨</span>
+                <div>
+                  <h3 class="font-display text-sm sm:text-base font-bold text-white leading-tight">Half &amp; Half Studio</h3>
+                  <p id="drawSubtitle" class="text-[11px] text-zinc-400">Left Half: Sudhanshu · Right Half: Riya</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 bg-black/60 p-1 rounded-xl border border-white/10">
+                <button id="drawModeLiveBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-black transition">Live Co-Draw</button>
+                <button id="drawModeBlindBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white transition">🙈 Mystery Reveal</button>
+              </div>
+            </div>
+
+            <!-- Picture / Template Picker -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] text-zinc-400 font-semibold mr-1">Picture:</span>
+              <button type="button" data-tpl="blank" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-black transition">Blank</button>
+              <button type="button" data-tpl="heart" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">❤️ Heart</button>
+              <button type="button" data-tpl="couple" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">💑 Couple</button>
+              <button type="button" data-tpl="mandala" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🌸 Mandala</button>
+              <button type="button" data-tpl="panda" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🐼 Panda</button>
+              <button type="button" data-tpl="cat" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🐱 Kitty</button>
+              <button type="button" data-tpl="lion" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🦁 Lion</button>
+              <button type="button" data-tpl="butterfly" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🦋 Butterfly</button>
+              <button type="button" data-tpl="rocket" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🚀 Rocket</button>
+              <button type="button" data-tpl="castle" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🏰 Castle</button>
+              <button type="button" data-tpl="crown" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">👑 Crown</button>
+              <button type="button" data-tpl="cupcake" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🧁 Cupcake</button>
+              <button type="button" data-tpl="sunset" class="draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition">🌅 Sunset</button>
+              <label for="drawPhotoInput" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/35 hover:bg-rose-500/30 transition">
+                📷 Upload Pic
+              </label>
+              <input id="drawPhotoInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <!-- Local / AI Half Switcher (visible in Local 2P or vs AI) -->
+            <div id="drawLocalControls" class="hidden items-center justify-between gap-2 flex-wrap pt-1 border-t border-white/10">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-zinc-400 font-semibold">Active Side:</span>
+                <button id="drawSideLeftBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-black">Left (Sudhanshu)</button>
+                <button id="drawSideRightBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-300 border border-white/12">Right (Riya)</button>
+              </div>
+              <button id="drawAiMirrorBtn" type="button" class="hidden px-3 py-1 rounded-lg text-[11px] font-bold bg-gradient-to-r from-rose-500 to-violet-500 text-white hover:brightness-110 transition">
+                🤖 AI Complete Right Half
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Canvas Stage -->
+          <div class="sleek-card rounded-3xl p-3 sm:p-4 relative">
+            <div class="flex items-center justify-between text-[11px] font-bold px-1 mb-2">
+              <span id="drawLeftLabel" class="text-sky-400">◀ Sudhanshu's Half</span>
+              <span id="drawBlindStatus" class="text-amber-300 hidden">🙈 Hidden until both tap Reveal</span>
+              <span id="drawRightLabel" class="text-rose-400">Riya's Half ▶</span>
+            </div>
+
+            <div id="drawCanvasWrap" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-zinc-950 select-none" style="touch-action:none;">
+              <canvas id="halfDrawCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+              <!-- Center Split Guide -->
+              <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 border-l-2 border-dashed border-white/30"></div>
+              <!-- Mystery Curtain Left -->
+              <div id="drawCurtainLeft" class="hidden pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-zinc-950/95 backdrop-blur-md border-r border-white/20 flex flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl">🙈</span>
+                <span class="text-xs font-bold text-sky-300 mt-1">Sudhanshu's Half</span>
+                <span class="text-[10px] text-zinc-400 mt-0.5">Hidden until reveal!</span>
+              </div>
+              <!-- Mystery Curtain Right -->
+              <div id="drawCurtainRight" class="hidden pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-zinc-950/95 backdrop-blur-md border-l border-white/20 flex flex-col items-center justify-center p-3 text-center">
+                <span class="text-2xl">🙈</span>
+                <span class="text-xs font-bold text-rose-300 mt-1">Riya's Half</span>
+                <span class="text-[10px] text-zinc-400 mt-0.5">Hidden until reveal!</span>
+              </div>
+            </div>
+
+            <!-- Drawing Tools Bar -->
+            <div class="mt-3 flex flex-col gap-2.5">
+              <!-- Colors -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div id="drawColorSwatches" class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-color="#38bdf8" class="draw-color-btn w-6 h-6 rounded-full bg-sky-400 ring-2 ring-white scale-110 transition" aria-label="Cyan"></button>
+                  <button type="button" data-color="#fb7185" class="draw-color-btn w-6 h-6 rounded-full bg-rose-400 transition" aria-label="Rose"></button>
+                  <button type="button" data-color="#facc15" class="draw-color-btn w-6 h-6 rounded-full bg-yellow-400 transition" aria-label="Yellow"></button>
+                  <button type="button" data-color="#4ade80" class="draw-color-btn w-6 h-6 rounded-full bg-green-400 transition" aria-label="Green"></button>
+                  <button type="button" data-color="#a78bfa" class="draw-color-btn w-6 h-6 rounded-full bg-violet-400 transition" aria-label="Violet"></button>
+                  <button type="button" data-color="#fb923c" class="draw-color-btn w-6 h-6 rounded-full bg-orange-400 transition" aria-label="Orange"></button>
+                  <button type="button" data-color="#ffffff" class="draw-color-btn w-6 h-6 rounded-full bg-white transition" aria-label="White"></button>
+                  <button type="button" data-color="#ef4444" class="draw-color-btn w-6 h-6 rounded-full bg-red-500 transition" aria-label="Red"></button>
+                  <button type="button" data-color="#f472b6" class="draw-color-btn w-6 h-6 rounded-full bg-pink-400 transition" aria-label="Pink"></button>
+                  <button type="button" data-color="#18181b" class="draw-color-btn w-6 h-6 rounded-full bg-zinc-900 border border-white/30 transition" aria-label="Black"></button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="drawBrushSize" type="range" min="2" max="24" value="6" aria-label="Brush size" class="w-20 accent-sky-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+                  <button id="drawGlowBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 transition">✨ Glow</button>
+                  <button id="drawEraserBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 transition">🧹 Eraser</button>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button id="drawUndoBtn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold">↩ Undo</button>
+                  <button id="drawClearMineBtn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold">🗑 Clear My Half</button>
+                  <button id="drawDoneRevealBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-rose-400 text-black hover:brightness-110 transition">✨ Done &amp; Reveal!</button>
+                </div>
+                <button id="drawSavePngBtn" type="button" class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-bold">📸 Save Our Pic</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THUMB FIGHT ARENA VIEW -->
+        <div id="thumbArenaView" class="hidden flex-col gap-4">
+          <!-- Thumb Fight Scoreboard -->
+          <div class="grid grid-cols-3 gap-3">
+            <div id="thumbCardP1" class="sleek-card rounded-2xl p-3.5 sm:p-4 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Left Thumb</span>
+                <span id="thumbBadgeYou1" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">YOU</span>
+              </div>
+              <div id="thumbNameP1" class="text-xs sm:text-sm text-zinc-200 truncate mt-1 font-semibold">Sudhanshu</div>
+              <div id="thumbScoreP1" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            </div>
+
+            <div class="sleek-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Thumb War</span>
+              <div id="thumbRoundLabel" class="font-display text-lg sm:text-xl font-extrabold text-zinc-100 my-1">Round 1</div>
+              <span id="thumbTimerText" class="text-[11px] text-zinc-400 font-medium">1-2-3-4!</span>
+            </div>
+
+            <div id="thumbCardP2" class="sleek-card rounded-2xl p-3.5 sm:p-4 transition-all">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Right Thumb</span>
+                <span id="thumbBadgeYou2" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">YOU</span>
+              </div>
+              <div id="thumbNameP2" class="text-xs sm:text-sm text-zinc-200 truncate mt-1 font-semibold">Riya</div>
+              <div id="thumbScoreP2" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div class="sleek-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="thumbStatusDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0 pulse-dot"></span>
+              <p id="thumbStatusText" class="text-xs sm:text-sm font-semibold text-zinc-100 truncate">
+                Tap Strike to pin your opponent, or Dodge to counter!
+              </p>
+            </div>
+            <span id="thumbLiveBadge" class="hidden shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Live</span>
+          </div>
+
+          <!-- Thumb Wrestling Ring -->
+          <div class="sleek-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4 relative overflow-hidden">
+            <!-- Stamina Bars -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[10px] font-bold text-sky-300 mb-1">
+                  <span id="thumbBarName1">Sudhanshu</span>
+                  <span id="thumbStaminaTxt1">100%</span>
+                </div>
+                <div class="h-2 rounded-full bg-zinc-800 overflow-hidden">
+                  <div id="thumbStaminaBar1" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-100" style="width:100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold text-rose-300 mb-1">
+                  <span id="thumbBarName2">Riya</span>
+                  <span id="thumbStaminaTxt2">100%</span>
+                </div>
+                <div class="h-2 rounded-full bg-zinc-800 overflow-hidden">
+                  <div id="thumbStaminaBar2" class="h-full bg-gradient-to-r from-rose-500 to-pink-300 transition-all duration-100" style="width:100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pin Tug-of-War Meter -->
+            <div class="bg-black/60 rounded-2xl p-2.5 border border-white/10">
+              <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider mb-1">
+                <span class="text-sky-400">◀ P1 Pin Zone</span>
+                <span id="thumbPinLabel" class="text-amber-300">Battle Neutral</span>
+                <span class="text-rose-400">P2 Pin Zone ▶</span>
+              </div>
+              <div class="relative h-3 rounded-full bg-zinc-900 overflow-hidden border border-white/10">
+                <div id="thumbPinFill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-sky-400 via-violet-400 to-rose-400 transition-all duration-100" style="width:50%"></div>
+                <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-white/70"></div>
+              </div>
+            </div>
+
+            <!-- Visual Wrestling Ring Canvas -->
+            <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/12 bg-gradient-to-b from-zinc-950 via-black to-zinc-950 flex items-center justify-center">
+              <canvas id="thumbRingCanvas" class="w-full h-full block"></canvas>
+              <div id="thumbCountdownOverlay" class="hidden absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center">
+                <span id="thumbCountdownText" class="font-display text-4xl sm:text-5xl font-extrabold text-amber-300 drop-shadow">1-2-3-4!</span>
+              </div>
+            </div>
+
+            <!-- Controls: Online / AI Single Player Controls -->
+            <div id="thumbSingleControls" class="grid grid-cols-2 gap-3">
+              <button id="thumbStrikeBtn" type="button"
+                class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:brightness-110 active:scale-95 text-black font-display font-extrabold text-sm sm:text-base shadow-lg transition select-none">
+                👊 STRIKE / PIN!
+              </button>
+              <button id="thumbDodgeBtn" type="button"
+                class="py-3.5 px-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 border border-white/20 text-white font-display font-bold text-sm sm:text-base transition select-none">
+                💨 DODGE / ESCAPE
+              </button>
+            </div>
+
+            <!-- Controls: Local 2P Split Controls (Same Phone!) -->
+            <div id="thumbLocalControls" class="hidden grid-cols-2 gap-3">
+              <div class="flex flex-col gap-2 bg-sky-500/10 border border-sky-400/25 rounded-2xl p-2.5">
+                <div class="text-[11px] font-bold text-sky-300 text-center">Sudhanshu (A / S)</div>
+                <button id="thumbP1StrikeBtn" type="button" class="py-3 rounded-xl bg-sky-400 active:scale-95 text-black font-extrabold text-xs sm:text-sm select-none">👊 STRIKE</button>
+                <button id="thumbP1DodgeBtn" type="button" class="py-2 rounded-xl bg-zinc-900 active:scale-95 border border-sky-400/30 text-sky-200 font-bold text-xs select-none">💨 DODGE</button>
+              </div>
+              <div class="flex flex-col gap-2 bg-rose-500/10 border border-rose-400/25 rounded-2xl p-2.5">
+                <div class="text-[11px] font-bold text-rose-300 text-center">Riya (K / L)</div>
+                <button id="thumbP2StrikeBtn" type="button" class="py-3 rounded-xl bg-rose-400 active:scale-95 text-black font-extrabold text-xs sm:text-sm select-none">👊 STRIKE</button>
+                <button id="thumbP2DodgeBtn" type="button" class="py-2 rounded-xl bg-zinc-900 active:scale-95 border border-rose-400/30 text-rose-200 font-bold text-xs select-none">💨 DODGE</button>
+              </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <button id="thumbStartBtn" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+                  🔔 Start Fight!
+                </button>
+                <button id="thumbResetBtn" type="button" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  Reset Scores
+                </button>
+              </div>
+              <span class="text-[11px] text-zinc-400">Tip: Mash Strike during a clash!</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Right Sidebar: Online/Local/AI Panel on Top + Personal Song Player -->
@@ -669,7 +919,7 @@
 
           <!-- Search Any Song OR Paste YouTube / Spotify Link -->
           <form id="musicSearchForm" class="flex gap-1.5">
-            <input id="musicSearchInput" type="text" placeholder="Search song or paste YouTube / Spotify link..."
+            <input id="musicSearchInput" type="text" placeholder="Search full song or paste YouTube / Spotify link..."
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-rose-400 transition" />
             <button id="musicSearchBtn" type="submit"
               class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-rose-400 text-black font-bold text-xs hover:brightness-110 transition">
@@ -682,13 +932,19 @@
 
           <!-- Shared YouTube / Spotify Embedded Player (visible when a YouTube or Spotify link is shared) -->
           <div id="sharedEmbedWrap" class="hidden flex-col gap-1.5">
-            <div class="flex items-center justify-between text-[11px] text-zinc-300 px-1">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-300 px-1">
               <span id="sharedEmbedLabel" class="font-semibold text-rose-300 truncate">Shared YouTube / Spotify</span>
-              <button id="closeEmbedBtn" type="button" class="text-zinc-400 hover:text-white font-semibold">Close ✕</button>
+              <div class="flex items-center gap-2 shrink-0">
+                <a id="openEmbedExternalLink" href="#" target="_blank" rel="noopener" class="hidden text-sky-400 hover:text-sky-300 font-semibold">Open ↗</a>
+                <button id="closeEmbedBtn" type="button" class="text-zinc-400 hover:text-white font-semibold">Close ✕</button>
+              </div>
             </div>
-            <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black">
-              <iframe id="sharedEmbedFrame" class="w-full h-44 border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Shared Music Player"></iframe>
+            <div id="sharedEmbedSlot" class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black min-h-[180px]">
+              <iframe id="sharedEmbedFrame" class="w-full h-48 border-0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Shared Music Player"></iframe>
             </div>
+            <p id="embedPreviewHint" class="hidden text-[10px] text-amber-300/90 px-1 leading-snug">
+              Note: YouTube blocks embeds inside local/sandbox previews (Error 153). Push the updated ZIP to Netlify and YouTube will play normally right inside this box!
+            </p>
           </div>
 
           <!-- Autoplay Unlock Banner (if mobile browser blocks remote autoplay) -->
@@ -1245,16 +1501,27 @@
         });
       }
 
+      function decodeHtmlEntities(str) {
+        return String(str || '')
+          .replace(/&amp;/g, '&')
+          .replace(/&quot;/g, '"')
+          .replace(/&#039;/g, "'")
+          .replace(/&apos;/g, "'")
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>');
+      }
+
       function parseMusicLink(input) {
         const str = (input || '').trim();
-        // YouTube URL patterns
-        const ytMatch = str.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        // YouTube, Mobile YouTube (m.youtube.com), YouTube Music, Shorts, Live & youtu.be URL patterns
+        const ytMatch = str.match(/(?:(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
         if (ytMatch) {
           return {
             kind: 'youtube',
             id: ytMatch[1],
-            embedUrl: 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1',
-            label: 'YouTube Track (' + ytMatch[1] + ')'
+            embedUrl: 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&playsinline=1&rel=0',
+            watchUrl: 'https://www.youtube.com/watch?v=' + ytMatch[1],
+            label: 'YouTube (' + ytMatch[1] + ')'
           };
         }
         // Spotify track / playlist / album URL patterns
@@ -1267,18 +1534,53 @@
             label: 'Spotify ' + spMatch[1].charAt(0).toUpperCase() + spMatch[1].slice(1)
           };
         }
+        // Direct full audio link (.mp3, .m4a, .mp4, .ogg, .wav)
+        if (/^https?:\/\/.+\.(mp3|m4a|mp4|ogg|wav)(\?.*)?$/i.test(str)) {
+          return {
+            kind: 'audio',
+            url: str,
+            label: 'Direct Audio Track'
+          };
+        }
         return null;
       }
 
-      function openSharedEmbed(embedUrl, label, fromPeer) {
+      function openSharedEmbed(embedUrl, label, fromPeer, watchUrl) {
         pauseCurrentTrack(true);
-        sharedEmbedFrame.src = embedUrl;
+        const slot = document.getElementById('sharedEmbedSlot');
+        if (slot) {
+          slot.innerHTML = '';
+          const fresh = document.createElement('iframe');
+          fresh.id = 'sharedEmbedFrame';
+          fresh.className = 'w-full h-48 border-0';
+          fresh.referrerPolicy = 'strict-origin-when-cross-origin';
+          fresh.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          fresh.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          fresh.allowFullscreen = true;
+          fresh.title = label || 'Shared Music Player';
+          fresh.src = embedUrl;
+          slot.appendChild(fresh);
+        }
         sharedEmbedLabel.textContent = label || 'Shared Online Music';
+        const extLink = document.getElementById('openEmbedExternalLink');
+        if (extLink) {
+          if (watchUrl) {
+            extLink.href = watchUrl;
+            extLink.classList.remove('hidden');
+          } else {
+            extLink.classList.add('hidden');
+          }
+        }
+        const previewHint = document.getElementById('embedPreviewHint');
+        if (previewHint) {
+          const isSandboxed = window.location.protocol === 'about:' || window.location.protocol === 'file:' || window.location.origin === 'null';
+          previewHint.classList.toggle('hidden', !isSandboxed);
+        }
         sharedEmbedWrap.classList.remove('hidden');
         sharedEmbedWrap.classList.add('flex');
         nowPlayingTitle.textContent = label || 'Shared Online Music';
         if (!fromPeer && state.connState === 'connected') {
-          sendPeerMessage({ type: 'music_embed', embedUrl: embedUrl, label: label });
+          sendPeerMessage({ type: 'music_embed', embedUrl: embedUrl, label: label, watchUrl: watchUrl || '' });
           appendChatSystem('🎵 You shared: ' + label);
         } else if (fromPeer) {
           showToast('🎵 ' + state.peerName + ' started: ' + label);
@@ -1289,7 +1591,7 @@
         // Hide any open YouTube/Spotify embed
         sharedEmbedWrap.classList.add('hidden');
         sharedEmbedWrap.classList.remove('flex');
-        sharedEmbedFrame.src = '';
+        const _sf = document.getElementById('sharedEmbedFrame'); if (_sf) _sf.src = '';
 
         // Add or reuse track in playlist
         let idx = state.tracks.findIndex(function (t) { return t.url && t.url === trackObj.url; });
@@ -1397,92 +1699,222 @@
         updateMusicUI();
       }
 
+      function pickBestSaavnAudio(downloadUrls) {
+        if (!Array.isArray(downloadUrls) || !downloadUrls.length) return '';
+        const preferred = ['320kbps', '160kbps', '96kbps', '48kbps', '12kbps'];
+        for (let i = 0; i < preferred.length; i++) {
+          const hit = downloadUrls.find(function (d) { return d && d.quality === preferred[i] && (d.url || d.link); });
+          if (hit) return hit.url || hit.link;
+        }
+        const last = downloadUrls[downloadUrls.length - 1];
+        return last ? (last.url || last.link || '') : '';
+      }
+
+      function pickBestSaavnImage(images) {
+        if (!Array.isArray(images) || !images.length) return '';
+        const mid = images.find(function (im) { return im && im.quality === '150x150' && (im.url || im.link); });
+        if (mid) return mid.url || mid.link;
+        const last = images[images.length - 1];
+        return last ? (last.url || last.link || '') : '';
+      }
+
+      function parseSaavnResults(json) {
+        const rawList = (json && json.data && Array.isArray(json.data.results))
+          ? json.data.results
+          : (json && Array.isArray(json.results) ? json.results : []);
+        return rawList.map(function (item) {
+          const audioUrl = pickBestSaavnAudio(item.downloadUrl);
+          if (!audioUrl) return null;
+          let artistName = '';
+          if (item.artists && Array.isArray(item.artists.primary) && item.artists.primary.length) {
+            artistName = item.artists.primary.map(function (a) { return a.name; }).filter(Boolean).join(', ');
+          } else if (typeof item.primaryArtists === 'string') {
+            artistName = item.primaryArtists;
+          }
+          return {
+            title: decodeHtmlEntities(item.name || item.title || 'Unknown Song'),
+            artist: decodeHtmlEntities(artistName || 'Full Track'),
+            artwork: pickBestSaavnImage(item.image),
+            duration: Number(item.duration) || 0,
+            url: audioUrl,
+            isFull: true
+          };
+        }).filter(Boolean);
+      }
+
+      function fetchSaavnEndpoint(baseUrl, q) {
+        try {
+          return fetch(baseUrl + '/api/search/songs?query=' + encodeURIComponent(q) + '&page=0&limit=8')
+            .then(function (res) {
+              if (!res.ok) throw new Error('Saavn search failed');
+              return res.json();
+            })
+            .then(parseSaavnResults);
+        } catch (e) { return Promise.reject(e); }
+      }
+
+      function fetchFullSongsFromSaavn(q) {
+        // Primary: Mumbai-edge CORS-open JioSaavn API; Backup: saavn.sumit.co
+        return fetchSaavnEndpoint('https://saavnx.vercel.app', q)
+          .then(function (items) {
+            if (items && items.length) return items;
+            return fetchSaavnEndpoint('https://saavn.sumit.co', q);
+          })
+          .catch(function () {
+            return fetchSaavnEndpoint('https://saavn.sumit.co', q);
+          });
+      }
+
+      function fetchFullSongsFromAudius(q) {
+        try {
+          return fetch('https://api.audius.co/v1/tracks/search?query=' + encodeURIComponent(q) + '&limit=8&app_name=XAndZeroGame')
+          .then(function (res) {
+            if (!res.ok) throw new Error('Audius search failed');
+            return res.json();
+          })
+          .then(function (json) {
+            const rawList = (json && Array.isArray(json.data)) ? json.data : [];
+            return rawList.map(function (item) {
+              if (!item || !item.id) return null;
+              return {
+                title: decodeHtmlEntities(item.title || 'Unknown Song'),
+                artist: decodeHtmlEntities((item.user && item.user.name) ? item.user.name : 'Audius Artist'),
+                artwork: (item.artwork && (item.artwork['150x150'] || item.artwork['480x480'])) || '',
+                duration: Number(item.duration) || 0,
+                url: 'https://api.audius.co/v1/tracks/' + encodeURIComponent(item.id) + '/stream?app_name=XAndZeroGame',
+                isFull: true
+              };
+            }).filter(Boolean);
+          });
+        } catch (e) { return Promise.reject(e); }
+      }
+
+      function fetchPreviewFallbackFromItunes(q) {
+        try {
+          return fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(q) + '&media=music&entity=song&limit=6')
+          .then(function (res) {
+            if (!res.ok) throw new Error('iTunes search failed');
+            return res.json();
+          })
+          .then(function (data) {
+            const items = (data && data.results) ? data.results.filter(function (r) { return r.previewUrl; }) : [];
+            return items.map(function (item) {
+              return {
+                title: item.trackName || 'Unknown Song',
+                artist: item.artistName || '',
+                artwork: item.artworkUrl100 || item.artworkUrl60 || '',
+                duration: 30,
+                url: item.previewUrl,
+                isFull: false
+              };
+            });
+          });
+        } catch (e) { return Promise.reject(e); }
+      }
+
+      function renderMusicSearchResults(items) {
+        musicSearchResults.innerHTML = '';
+        if (!items || !items.length) {
+          musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">No songs found. Try another name or paste a YouTube link for any full song.</div>';
+          return;
+        }
+        items.forEach(function (item) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 transition';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2 min-w-0';
+          const img = document.createElement('img');
+          img.src = item.artwork || '';
+          img.alt = '';
+          img.className = 'w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-800';
+          const txt = document.createElement('div');
+          txt.className = 'min-w-0';
+          const title = document.createElement('div');
+          title.className = 'text-xs font-bold text-white truncate';
+          title.textContent = item.title || 'Unknown Song';
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center gap-1.5 min-w-0';
+          const badge = document.createElement('span');
+          badge.className = item.isFull
+            ? 'shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase'
+            : 'shrink-0 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase';
+          badge.textContent = item.isFull
+            ? ('FULL' + (item.duration > 0 ? (' · ' + formatTime(item.duration)) : ''))
+            : '30s';
+          const artist = document.createElement('span');
+          artist.className = 'text-[10px] text-zinc-400 truncate';
+          artist.textContent = item.artist || '';
+          metaRow.appendChild(badge);
+          metaRow.appendChild(artist);
+          txt.appendChild(title);
+          txt.appendChild(metaRow);
+          left.appendChild(img);
+          left.appendChild(txt);
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-rose-400 text-black text-[11px] font-bold';
+          playBtn.textContent = state.connState === 'connected' ? '▶ Both' : '▶ Play';
+          playBtn.addEventListener('click', function () {
+            playSharedOnlineTrack({
+              name: (item.title || 'Song') + (item.artist ? (' — ' + item.artist) : ''),
+              artist: item.artist || '',
+              artwork: item.artwork || '',
+              url: item.url
+            }, false);
+            musicSearchResults.classList.add('hidden');
+          });
+
+          row.appendChild(left);
+          row.appendChild(playBtn);
+          musicSearchResults.appendChild(row);
+        });
+      }
+
       function searchOnlineSongs(query) {
         const q = (query || '').trim();
         if (!q) return;
 
-        // First check if user pasted a YouTube or Spotify link!
+        // First check if user pasted a YouTube, Spotify, or direct audio link!
         const parsedLink = parseMusicLink(q);
         if (parsedLink) {
           musicSearchResults.classList.add('hidden');
-          openSharedEmbed(parsedLink.embedUrl, parsedLink.label, false);
+          if (parsedLink.kind === 'audio') {
+            playSharedOnlineTrack({ name: parsedLink.label, artist: 'Direct Stream', artwork: '', url: parsedLink.url }, false);
+            showToast('Playing full track' + (state.connState === 'connected' ? ' for both!' : '!'));
+          } else {
+            openSharedEmbed(parsedLink.embedUrl, parsedLink.label, false, parsedLink.watchUrl || '');
+            showToast('Opened ' + parsedLink.label + (state.connState === 'connected' ? ' for both!' : '!'));
+          }
           musicSearchInput.value = '';
-          showToast('Opened ' + parsedLink.label + (state.connState === 'connected' ? ' for both!' : '!'));
           return;
         }
 
         musicSearchBtn.disabled = true;
         musicSearchBtn.textContent = '...';
-        musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">Searching songs...</div>';
+        musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">Searching full songs...</div>';
         musicSearchResults.classList.remove('hidden');
         musicSearchResults.classList.add('flex');
 
-        try {
-          fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(q) + '&media=music&entity=song&limit=6')
-            .then(function (res) {
-              if (!res.ok) throw new Error('Search failed');
-              return res.json();
-            })
-            .then(function (data) {
-              const items = (data && data.results) ? data.results.filter(function (r) { return r.previewUrl; }) : [];
-              musicSearchResults.innerHTML = '';
-              if (!items.length) {
-                musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">No songs found. Try another name or paste a YouTube/Spotify link.</div>';
-                return;
-              }
-              items.forEach(function (item) {
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 p-1.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 transition';
-
-                const left = document.createElement('div');
-                left.className = 'flex items-center gap-2 min-w-0';
-                const img = document.createElement('img');
-                img.src = item.artworkUrl60 || '';
-                img.alt = '';
-                img.className = 'w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-800';
-                const txt = document.createElement('div');
-                txt.className = 'min-w-0';
-                const title = document.createElement('div');
-                title.className = 'text-xs font-bold text-white truncate';
-                title.textContent = item.trackName || 'Unknown Song';
-                const artist = document.createElement('div');
-                artist.className = 'text-[10px] text-zinc-400 truncate';
-                artist.textContent = item.artistName || '';
-                txt.appendChild(title);
-                txt.appendChild(artist);
-                left.appendChild(img);
-                left.appendChild(txt);
-
-                const playBtn = document.createElement('button');
-                playBtn.type = 'button';
-                playBtn.className = 'shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-rose-400 text-black text-[11px] font-bold';
-                playBtn.textContent = state.connState === 'connected' ? '▶ Both' : '▶ Play';
-                playBtn.addEventListener('click', function () {
-                  playSharedOnlineTrack({
-                    name: (item.trackName || 'Song') + (item.artistName ? (' — ' + item.artistName) : ''),
-                    artist: item.artistName || '',
-                    artwork: item.artworkUrl100 || item.artworkUrl60 || '',
-                    url: item.previewUrl
-                  }, false);
-                  musicSearchResults.classList.add('hidden');
-                });
-
-                row.appendChild(left);
-                row.appendChild(playBtn);
-                musicSearchResults.appendChild(row);
-              });
-            })
-            .catch(function () {
-              musicSearchResults.innerHTML = '<div class="text-xs text-rose-300 text-center py-3">Could not reach song search. Paste a YouTube/Spotify link or add an MP3!</div>';
-            })
-            .finally(function () {
-              musicSearchBtn.disabled = false;
-              musicSearchBtn.textContent = 'Search';
-            });
-        } catch (e) {
-          musicSearchBtn.disabled = false;
-          musicSearchBtn.textContent = 'Search';
-        }
+        fetchFullSongsFromSaavn(q)
+          .then(function (items) {
+            if (items && items.length) return items;
+            return fetchPreviewFallbackFromItunes(q);
+          })
+          .catch(function () {
+            return fetchPreviewFallbackFromItunes(q);
+          })
+          .then(function (items) {
+            renderMusicSearchResults(items);
+          })
+          .catch(function () {
+            musicSearchResults.innerHTML = '<div class="text-xs text-rose-300 text-center py-3">Could not reach song search. Paste a YouTube link for any full song or add an MP3!</div>';
+          })
+          .finally(function () {
+            musicSearchBtn.disabled = false;
+            musicSearchBtn.textContent = 'Search';
+          });
       }
 
       personalSongInput.addEventListener('change', function (ev) {
@@ -1515,7 +1947,7 @@
       closeEmbedBtn.addEventListener('click', function () {
         sharedEmbedWrap.classList.add('hidden');
         sharedEmbedWrap.classList.remove('flex');
-        sharedEmbedFrame.src = '';
+        const _sf = document.getElementById('sharedEmbedFrame'); if (_sf) _sf.src = '';
       });
 
       unlockRemoteAudioBtn.addEventListener('click', function () {
@@ -1553,8 +1985,15 @@
 
       songSeekBar.addEventListener('input', function () {
         const track = state.tracks[state.activeTrackIndex];
-        if (track && track.type === 'file' && isFinite(personalAudioEl.duration) && personalAudioEl.duration > 0) {
+        if (track && (track.type === 'file' || track.type === 'online') && isFinite(personalAudioEl.duration) && personalAudioEl.duration > 0) {
           personalAudioEl.currentTime = (Number(songSeekBar.value) / 100) * personalAudioEl.duration;
+        }
+      });
+
+      songSeekBar.addEventListener('change', function () {
+        const track = state.tracks[state.activeTrackIndex];
+        if (track && track.type === 'online' && state.connState === 'connected' && isFinite(personalAudioEl.currentTime)) {
+          sendPeerMessage({ type: 'music_sync', action: 'seek', time: personalAudioEl.currentTime });
         }
       });
 
@@ -1957,7 +2396,7 @@
         }
 
         // 3. Always mirror handshake & important messages via HTTPS Relay so backgrounded phones never drop a packet
-        const isCritical = payload.type === 'join_request' || payload.type === 'join_accept' || payload.type === 'host_ready' || payload.type === 'move' || payload.type === 'rps_pick' || payload.type === 'chat' || payload.type === 'rematch_request' || payload.type === 'rematch_start' || payload.type === 'rps_next' || payload.type === 'switch_game' || payload.type === 'leave' || payload.type === 'music_sync' || payload.type === 'music_embed';
+        const isCritical = payload.type === 'join_request' || payload.type === 'join_accept' || payload.type === 'host_ready' || payload.type === 'move' || payload.type === 'rps_pick' || payload.type === 'chat' || payload.type === 'rematch_request' || payload.type === 'rematch_start' || payload.type === 'rps_next' || payload.type === 'switch_game' || payload.type === 'leave' || payload.type === 'music_sync' || payload.type === 'music_embed' || payload.type === 'draw_stroke' || payload.type === 'draw_ctrl' || payload.type === 'thumb_event';
         if (!sentViaP2P || isCritical) {
           const topic = getRoomTopic(state.roomCode);
           try {
@@ -2192,7 +2631,7 @@
           // Host just returned from WhatsApp/Instagram — immediately send join_request!
           sendPeerMessage({ type: 'join_request', name: state.myName });
         } else if (msg.type === 'join_accept' && state.onlineRole === 'O') {
-          if (msg.activeGame === 'rps' || msg.activeGame === 'xzero') {
+          if (msg.activeGame === 'rps' || msg.activeGame === 'xzero' || msg.activeGame === 'draw' || msg.activeGame === 'thumb') {
             state.activeGame = msg.activeGame;
           }
           onRoomConnected(msg.name);
@@ -2221,6 +2660,10 @@
             }
           } else if (msg.action === 'pause') {
             pauseCurrentTrack(true);
+          } else if (msg.action === 'seek') {
+            if (typeof msg.time === 'number' && isFinite(msg.time)) {
+              try { personalAudioEl.currentTime = msg.time; } catch (e) {}
+            }
           } else if (msg.action === 'resume') {
             if (typeof msg.time === 'number' && isFinite(msg.time)) {
               try { personalAudioEl.currentTime = msg.time; } catch (e) {}
@@ -2228,7 +2671,7 @@
             playCurrentTrack(true);
           }
         } else if (msg.type === 'music_embed' && msg.embedUrl) {
-          openSharedEmbed(msg.embedUrl, msg.label || 'Shared Online Music', true);
+          openSharedEmbed(msg.embedUrl, msg.label || 'Shared Online Music', true, msg.watchUrl || '');
         } else if (msg.type === 'chat') {
           appendChatBubble(state.peerName, msg.text || '', false);
           playNotifySound();
@@ -2265,10 +2708,17 @@
         } else if (msg.type === 'rps_reset') {
           resetRpsScores(true);
         } else if (msg.type === 'switch_game') {
-          if (msg.game === 'xzero' || msg.game === 'rps') {
+          if (msg.game === 'xzero' || msg.game === 'rps' || msg.game === 'draw' || msg.game === 'thumb') {
             switchActiveGame(msg.game, true);
-            showToast(state.peerName + ' switched to ' + (msg.game === 'rps' ? 'Rock Paper Scissors!' : 'X & Zero!'));
+            const gNames = { xzero: 'X & Zero', rps: 'Rock Paper Scissors', draw: 'Half & Half Studio', thumb: 'Thumb Fight' };
+            showToast(state.peerName + ' switched to ' + (gNames[msg.game] || msg.game) + '!');
           }
+        } else if (msg.type === 'draw_stroke') {
+          if (typeof handleRemoteDrawStroke === 'function') handleRemoteDrawStroke(msg);
+        } else if (msg.type === 'draw_ctrl') {
+          if (typeof handleRemoteDrawCtrl === 'function') handleRemoteDrawCtrl(msg);
+        } else if (msg.type === 'thumb_event') {
+          if (typeof handleRemoteThumbEvent === 'function') handleRemoteThumbEvent(msg);
         } else if (msg.type === 'reset_scores') {
           resetAllScores(true);
           appendChatSystem('Scores were reset.');
@@ -2565,7 +3015,7 @@
       }
 
       function switchActiveGame(game, fromPeer) {
-        if (game !== 'xzero' && game !== 'rps') return;
+        if (game !== 'xzero' && game !== 'rps' && game !== 'draw' && game !== 'thumb') return;
         state.activeGame = game;
         if (!fromPeer && state.mode === 'online' && state.connState === 'connected') {
           sendPeerMessage({ type: 'switch_game', game: game });
@@ -2574,6 +3024,10 @@
         if (game === 'xzero') {
           resizeCanvas();
           drawBoard();
+        } else if (game === 'draw' && typeof resizeHalfDrawCanvas === 'function') {
+          resizeHalfDrawCanvas();
+        } else if (game === 'thumb' && typeof resizeThumbCanvas === 'function') {
+          resizeThumbCanvas();
         }
       }
 
@@ -2719,22 +3173,47 @@
       // ---------- UI Sync ----------
       function updateUI() {
         const isXZero = state.activeGame === 'xzero';
+        const isRps = state.activeGame === 'rps';
+        const isDraw = state.activeGame === 'draw';
+        const isThumb = state.activeGame === 'thumb';
+
         xzeroArenaView.classList.toggle('hidden', !isXZero);
         xzeroArenaView.classList.toggle('flex', isXZero);
-        rpsArenaView.classList.toggle('hidden', isXZero);
-        rpsArenaView.classList.toggle('flex', !isXZero);
+        rpsArenaView.classList.toggle('hidden', !isRps);
+        rpsArenaView.classList.toggle('flex', isRps);
+        const drawViewEl = document.getElementById('drawArenaView');
+        const thumbViewEl = document.getElementById('thumbArenaView');
+        if (drawViewEl) {
+          drawViewEl.classList.toggle('hidden', !isDraw);
+          drawViewEl.classList.toggle('flex', isDraw);
+        }
+        if (thumbViewEl) {
+          thumbViewEl.classList.toggle('hidden', !isThumb);
+          thumbViewEl.classList.toggle('flex', isThumb);
+        }
+
         aiXZeroControls.classList.toggle('hidden', !isXZero);
         aiXZeroControls.classList.toggle('flex', isXZero);
         aiRpsNote.classList.toggle('hidden', isXZero);
 
+        const activeGameTabCls = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-sky-400 to-rose-400 text-black shadow';
+        const idleGameTabCls = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white';
         gameTabXZero.setAttribute('aria-selected', String(isXZero));
-        gameTabRps.setAttribute('aria-selected', String(!isXZero));
-        gameTabXZero.className = isXZero
-          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-sky-400 to-rose-400 text-black shadow'
-          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white';
-        gameTabRps.className = !isXZero
-          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-sky-400 to-rose-400 text-black shadow'
-          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white';
+        gameTabRps.setAttribute('aria-selected', String(isRps));
+        gameTabXZero.className = isXZero ? activeGameTabCls : idleGameTabCls;
+        gameTabRps.className = isRps ? activeGameTabCls : idleGameTabCls;
+        const gTabDraw = document.getElementById('gameTabDraw');
+        const gTabThumb = document.getElementById('gameTabThumb');
+        if (gTabDraw) {
+          gTabDraw.setAttribute('aria-selected', String(isDraw));
+          gTabDraw.className = isDraw ? activeGameTabCls : idleGameTabCls;
+        }
+        if (gTabThumb) {
+          gTabThumb.setAttribute('aria-selected', String(isThumb));
+          gTabThumb.className = isThumb ? activeGameTabCls : idleGameTabCls;
+        }
+        if (typeof updateHalfDrawUI === 'function') updateHalfDrawUI();
+        if (typeof updateThumbUI === 'function') updateThumbUI();
 
         const activeTab = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-black shadow';
         const idleTab = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-zinc-300 hover:text-white';
@@ -3501,6 +3980,1359 @@
           joinOnlineRoom(saved.code);
         }
       };
+      // ==========================================================
+      // GAME 3: HALF & HALF DRAWING & COLORING STUDIO
+      // ==========================================================
+      const gameTabDraw = document.getElementById('gameTabDraw');
+      const gameTabThumb = document.getElementById('gameTabThumb');
+      const halfDrawCanvas = document.getElementById('halfDrawCanvas');
+      const halfDrawCtx = halfDrawCanvas ? halfDrawCanvas.getContext('2d') : null;
+      const drawModeLiveBtn = document.getElementById('drawModeLiveBtn');
+      const drawModeBlindBtn = document.getElementById('drawModeBlindBtn');
+      const drawPhotoInput = document.getElementById('drawPhotoInput');
+      const drawLocalControls = document.getElementById('drawLocalControls');
+      const drawSideLeftBtn = document.getElementById('drawSideLeftBtn');
+      const drawSideRightBtn = document.getElementById('drawSideRightBtn');
+      const drawAiMirrorBtn = document.getElementById('drawAiMirrorBtn');
+      const drawLeftLabel = document.getElementById('drawLeftLabel');
+      const drawRightLabel = document.getElementById('drawRightLabel');
+      const drawSubtitle = document.getElementById('drawSubtitle');
+      const drawBlindStatus = document.getElementById('drawBlindStatus');
+      const drawCurtainLeft = document.getElementById('drawCurtainLeft');
+      const drawCurtainRight = document.getElementById('drawCurtainRight');
+      const drawBrushSize = document.getElementById('drawBrushSize');
+      const drawGlowBtn = document.getElementById('drawGlowBtn');
+      const drawEraserBtn = document.getElementById('drawEraserBtn');
+      const drawUndoBtn = document.getElementById('drawUndoBtn');
+      const drawClearMineBtn = document.getElementById('drawClearMineBtn');
+      const drawDoneRevealBtn = document.getElementById('drawDoneRevealBtn');
+      const drawSavePngBtn = document.getElementById('drawSavePngBtn');
+
+      const drawState = {
+        mode: 'live', // 'live' | 'blind'
+        template: 'heart', // 'blank' | 'heart' | 'panda' | 'butterfly' | 'sunset' | 'photo'
+        photoImg: null,
+        photoDataUrl: '',
+        color: '#38bdf8',
+        size: 6,
+        eraser: false,
+        glow: false,
+        localSide: 'left', // 'left' | 'right'
+        strokes: [], // { id, side: 'left'|'right', color, size, eraser, points: [{x,y}] }
+        currentStroke: null,
+        isDrawing: false,
+        doneLeft: false,
+        doneRight: false,
+        revealed: false
+      };
+
+      function getMyDrawSide() {
+        if (state.mode === 'online') {
+          if (state.onlineRole === 'O') return 'right';
+          return 'left';
+        }
+        if (state.mode === 'ai') return 'left';
+        return drawState.localSide;
+      }
+
+      function resizeHalfDrawCanvas() {
+        if (!halfDrawCanvas) return;
+        const rect = halfDrawCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        halfDrawCanvas.width = Math.round(rect.width * dpr);
+        halfDrawCanvas.height = Math.round(rect.height * dpr);
+        renderHalfDrawCanvas();
+      }
+
+      function drawTemplateOverlay(ctx, w, h) {
+        ctx.save();
+        if (drawState.template === 'photo' && drawState.photoImg) {
+          const img = drawState.photoImg;
+          const scale = Math.min(w / img.width, h / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.globalAlpha = 0.85;
+          ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+          ctx.restore();
+          return;
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+        ctx.lineWidth = Math.max(2, w * 0.0045);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const cx = w / 2;
+        const cy = h / 2;
+        const u = Math.min(w, h);
+
+        if (drawState.template === 'heart') {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + u * 0.28);
+          ctx.bezierCurveTo(cx - u * 0.44, cy + u * 0.02, cx - u * 0.36, cy - u * 0.34, cx, cy - u * 0.12);
+          ctx.bezierCurveTo(cx + u * 0.36, cy - u * 0.34, cx + u * 0.44, cy + u * 0.02, cx, cy + u * 0.28);
+          ctx.stroke();
+          // Sparkle stars on both sides
+          [[-0.34, -0.25], [0.34, -0.25], [-0.30, 0.22], [0.30, 0.22]].forEach(function (pt) {
+            const sx = cx + pt[0] * u;
+            const sy = cy + pt[1] * u;
+            const r = u * 0.032;
+            ctx.beginPath();
+            ctx.moveTo(sx - r, sy); ctx.lineTo(sx + r, sy);
+            ctx.moveTo(sx, sy - r); ctx.lineTo(sx, sy + r);
+            ctx.stroke();
+          });
+        } else if (drawState.template === 'panda') {
+          // Ears
+          ctx.beginPath(); ctx.arc(cx - u * 0.22, cy - u * 0.22, u * 0.10, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.22, cy - u * 0.22, u * 0.10, 0, Math.PI * 2); ctx.stroke();
+          // Head
+          ctx.beginPath(); ctx.ellipse(cx, cy + u * 0.02, u * 0.29, u * 0.26, 0, 0, Math.PI * 2); ctx.stroke();
+          // Eye patches
+          ctx.beginPath(); ctx.ellipse(cx - u * 0.11, cy - u * 0.02, u * 0.075, u * 0.09, -0.25, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx + u * 0.11, cy - u * 0.02, u * 0.075, u * 0.09, 0.25, 0, Math.PI * 2); ctx.stroke();
+          // Pupils
+          ctx.beginPath(); ctx.arc(cx - u * 0.10, cy - u * 0.02, u * 0.025, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.10, cy - u * 0.02, u * 0.025, 0, Math.PI * 2); ctx.stroke();
+          // Nose & smile
+          ctx.beginPath(); ctx.ellipse(cx, cy + u * 0.08, u * 0.04, u * 0.026, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - u * 0.035, cy + u * 0.13, u * 0.035, 0, Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.035, cy + u * 0.13, u * 0.035, 0, Math.PI); ctx.stroke();
+        } else if (drawState.template === 'butterfly') {
+          // Body
+          ctx.beginPath(); ctx.ellipse(cx, cy + u * 0.02, u * 0.035, u * 0.22, 0, 0, Math.PI * 2); ctx.stroke();
+          // Antennae
+          ctx.beginPath(); ctx.moveTo(cx - u * 0.01, cy - u * 0.20); ctx.quadraticCurveTo(cx - u * 0.08, cy - u * 0.34, cx - u * 0.14, cy - u * 0.31); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + u * 0.01, cy - u * 0.20); ctx.quadraticCurveTo(cx + u * 0.08, cy - u * 0.34, cx + u * 0.14, cy - u * 0.31); ctx.stroke();
+          // Upper wings
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(cx + dir * u * 0.03, cy - u * 0.08);
+            ctx.bezierCurveTo(cx + dir * u * 0.38, cy - u * 0.36, cx + dir * u * 0.44, cy + u * 0.04, cx + dir * u * 0.04, cy + u * 0.04);
+            ctx.stroke();
+            // Lower wings
+            ctx.beginPath();
+            ctx.moveTo(cx + dir * u * 0.03, cy + u * 0.05);
+            ctx.bezierCurveTo(cx + dir * u * 0.34, cy + u * 0.10, cx + dir * u * 0.28, cy + u * 0.34, cx + dir * u * 0.03, cy + u * 0.20);
+            ctx.stroke();
+            // Wing inner circles
+            ctx.beginPath(); ctx.arc(cx + dir * u * 0.22, cy - u * 0.08, u * 0.055, 0, Math.PI * 2); ctx.stroke();
+          });
+        } else if (drawState.template === 'sunset') {
+          // Horizon line
+          ctx.beginPath(); ctx.moveTo(0, cy + u * 0.08); ctx.lineTo(w, cy + u * 0.08); ctx.stroke();
+          // Big Sun
+          ctx.beginPath(); ctx.arc(cx, cy + u * 0.08, u * 0.18, Math.PI, 0); ctx.stroke();
+          // Mountains
+          ctx.beginPath(); ctx.moveTo(0, cy + u * 0.08); ctx.lineTo(w * 0.18, cy - u * 0.10); ctx.lineTo(w * 0.36, cy + u * 0.08); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w * 0.64, cy + u * 0.08); ctx.lineTo(w * 0.82, cy - u * 0.10); ctx.lineTo(w, cy + u * 0.08); ctx.stroke();
+          // Water ripples
+          for (let r = 1; r <= 3; r++) {
+            const ry = cy + u * 0.08 + r * u * 0.085;
+            ctx.beginPath(); ctx.moveTo(cx - u * (0.24 - r * 0.04), ry); ctx.lineTo(cx + u * (0.24 - r * 0.04), ry); ctx.stroke();
+          }
+        } else if (drawState.template === 'couple') {
+          // Heart arch framing both halves
+          ctx.beginPath();
+          ctx.arc(cx, cy + u * 0.06, u * 0.38, Math.PI, 0);
+          ctx.stroke();
+          // Mini heart floating right above their joined hands
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - u * 0.14);
+          ctx.bezierCurveTo(cx - u * 0.12, cy - u * 0.24, cx - u * 0.08, cy - u * 0.34, cx, cy - u * 0.25);
+          ctx.bezierCurveTo(cx + u * 0.08, cy - u * 0.34, cx + u * 0.12, cy - u * 0.24, cx, cy - u * 0.14);
+          ctx.stroke();
+          // Left person (Sudhanshu)
+          ctx.beginPath(); ctx.arc(cx - u * 0.14, cy - u * 0.08, u * 0.065, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.14, cy - u * 0.01);
+          ctx.lineTo(cx - u * 0.14, cy + u * 0.20);
+          ctx.moveTo(cx - u * 0.14, cy + u * 0.05); ctx.lineTo(cx, cy + u * 0.08);
+          ctx.moveTo(cx - u * 0.14, cy + u * 0.05); ctx.lineTo(cx - u * 0.24, cy + u * 0.14);
+          ctx.moveTo(cx - u * 0.14, cy + u * 0.20); ctx.lineTo(cx - u * 0.20, cy + u * 0.34);
+          ctx.moveTo(cx - u * 0.14, cy + u * 0.20); ctx.lineTo(cx - u * 0.08, cy + u * 0.34);
+          ctx.stroke();
+          // Right person (Riya) with cute dress outline
+          ctx.beginPath(); ctx.arc(cx + u * 0.14, cy - u * 0.07, u * 0.062, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx + u * 0.14, cy - u * 0.01);
+          ctx.lineTo(cx + u * 0.06, cy + u * 0.22);
+          ctx.lineTo(cx + u * 0.22, cy + u * 0.22);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx + u * 0.12, cy + u * 0.05); ctx.lineTo(cx, cy + u * 0.08);
+          ctx.moveTo(cx + u * 0.16, cy + u * 0.05); ctx.lineTo(cx + u * 0.24, cy + u * 0.14);
+          ctx.moveTo(cx + u * 0.11, cy + u * 0.22); ctx.lineTo(cx + u * 0.10, cy + u * 0.34);
+          ctx.moveTo(cx + u * 0.17, cy + u * 0.22); ctx.lineTo(cx + u * 0.18, cy + u * 0.34);
+          ctx.stroke();
+        } else if (drawState.template === 'mandala') {
+          // Concentric sacred circles + 12 symmetrical petals
+          [0.08, 0.18, 0.30, 0.40].forEach(function (rad) {
+            ctx.beginPath(); ctx.arc(cx, cy, u * rad, 0, Math.PI * 2); ctx.stroke();
+          });
+          for (let i = 0; i < 12; i++) {
+            const ang = (i * Math.PI * 2) / 12;
+            const px = cx + Math.cos(ang) * u * 0.24;
+            const py = cy + Math.sin(ang) * u * 0.24;
+            ctx.beginPath();
+            ctx.ellipse(px, py, u * 0.07, u * 0.032, ang, 0, Math.PI * 2);
+            ctx.stroke();
+            const ox = cx + Math.cos(ang + Math.PI / 12) * u * 0.35;
+            const oy = cy + Math.sin(ang + Math.PI / 12) * u * 0.35;
+            ctx.beginPath();
+            ctx.arc(ox, oy, u * 0.032, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (drawState.template === 'cat') {
+          // Pointed ears
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.24, cy - u * 0.08);
+          ctx.lineTo(cx - u * 0.28, cy - u * 0.34);
+          ctx.lineTo(cx - u * 0.08, cy - u * 0.22);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx + u * 0.24, cy - u * 0.08);
+          ctx.lineTo(cx + u * 0.28, cy - u * 0.34);
+          ctx.lineTo(cx + u * 0.08, cy - u * 0.22);
+          ctx.stroke();
+          // Head
+          ctx.beginPath(); ctx.ellipse(cx, cy + u * 0.02, u * 0.28, u * 0.24, 0, 0, Math.PI * 2); ctx.stroke();
+          // Big cute eyes
+          ctx.beginPath(); ctx.arc(cx - u * 0.11, cy - u * 0.02, u * 0.048, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.11, cy - u * 0.02, u * 0.048, 0, Math.PI * 2); ctx.stroke();
+          // Nose & mouth
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.03, cy + u * 0.05); ctx.lineTo(cx + u * 0.03, cy + u * 0.05); ctx.lineTo(cx, cy + u * 0.09); ctx.closePath(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - u * 0.035, cy + u * 0.11, u * 0.035, 0, Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.035, cy + u * 0.11, u * 0.035, 0, Math.PI); ctx.stroke();
+          // Whiskers on both sides
+          [-1, 1].forEach(function (dir) {
+            [0.02, 0.08, 0.14].forEach(function (wy) {
+              ctx.beginPath();
+              ctx.moveTo(cx + dir * u * 0.19, cy + u * wy);
+              ctx.lineTo(cx + dir * u * 0.38, cy + u * (wy - 0.02));
+              ctx.stroke();
+            });
+          });
+        } else if (drawState.template === 'lion') {
+          // Scalloped lion mane petals
+          for (let i = 0; i < 14; i++) {
+            const ang = (i * Math.PI * 2) / 14;
+            const mx = cx + Math.cos(ang) * u * 0.29;
+            const my = cy + Math.sin(ang) * u * 0.29;
+            ctx.beginPath(); ctx.arc(mx, my, u * 0.085, 0, Math.PI * 2); ctx.stroke();
+          }
+          // Face
+          ctx.beginPath(); ctx.arc(cx, cy, u * 0.22, 0, Math.PI * 2); ctx.stroke();
+          // Eyes & nose
+          ctx.beginPath(); ctx.arc(cx - u * 0.08, cy - u * 0.04, u * 0.028, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.08, cy - u * 0.04, u * 0.028, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.045, cy + u * 0.02); ctx.lineTo(cx + u * 0.045, cy + u * 0.02); ctx.lineTo(cx, cy + u * 0.08); ctx.closePath(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - u * 0.04, cy + u * 0.11, u * 0.04, 0, Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.04, cy + u * 0.11, u * 0.04, 0, Math.PI); ctx.stroke();
+        } else if (drawState.template === 'rocket') {
+          // Rocket body
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - u * 0.36);
+          ctx.quadraticCurveTo(cx + u * 0.16, cy - u * 0.14, cx + u * 0.13, cy + u * 0.18);
+          ctx.lineTo(cx - u * 0.13, cy + u * 0.18);
+          ctx.quadraticCurveTo(cx - u * 0.16, cy - u * 0.14, cx, cy - u * 0.36);
+          ctx.stroke();
+          // Window
+          ctx.beginPath(); ctx.arc(cx, cy - u * 0.08, u * 0.068, 0, Math.PI * 2); ctx.stroke();
+          // Left & right fins
+          ctx.beginPath(); ctx.moveTo(cx - u * 0.13, cy + u * 0.04); ctx.lineTo(cx - u * 0.26, cy + u * 0.24); ctx.lineTo(cx - u * 0.13, cy + u * 0.18); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + u * 0.13, cy + u * 0.04); ctx.lineTo(cx + u * 0.26, cy + u * 0.24); ctx.lineTo(cx + u * 0.13, cy + u * 0.18); ctx.stroke();
+          // Flame
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.08, cy + u * 0.18);
+          ctx.quadraticCurveTo(cx, cy + u * 0.42, cx + u * 0.08, cy + u * 0.18);
+          ctx.stroke();
+          // Planets on both halves
+          ctx.beginPath(); ctx.arc(cx - u * 0.34, cy - u * 0.20, u * 0.06, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + u * 0.34, cy - u * 0.18, u * 0.055, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx + u * 0.34, cy - u * 0.18, u * 0.10, u * 0.025, -0.3, 0, Math.PI * 2); ctx.stroke();
+        } else if (drawState.template === 'castle') {
+          // Main base
+          ctx.strokeRect(cx - u * 0.24, cy - u * 0.04, u * 0.48, u * 0.34);
+          // Side towers
+          ctx.strokeRect(cx - u * 0.36, cy - u * 0.18, u * 0.12, u * 0.48);
+          ctx.strokeRect(cx + u * 0.24, cy - u * 0.18, u * 0.12, u * 0.48);
+          // Center spire
+          ctx.strokeRect(cx - u * 0.09, cy - u * 0.26, u * 0.18, u * 0.22);
+          // Roof triangles
+          [[-0.30, -0.18, 0.075, -0.34], [0.30, -0.18, 0.075, -0.34], [0, -0.26, 0.11, -0.42]].forEach(function (t) {
+            ctx.beginPath();
+            ctx.moveTo(cx + (t[0] - t[2]) * u, cy + t[1] * u);
+            ctx.lineTo(cx + t[0] * u, cy + t[3] * u);
+            ctx.lineTo(cx + (t[0] + t[2]) * u, cy + t[1] * u);
+            ctx.closePath();
+            ctx.stroke();
+          });
+          // Arched gate
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.08, cy + u * 0.30);
+          ctx.lineTo(cx - u * 0.08, cy + u * 0.16);
+          ctx.arc(cx, cy + u * 0.16, u * 0.08, Math.PI, 0);
+          ctx.lineTo(cx + u * 0.08, cy + u * 0.30);
+          ctx.stroke();
+        } else if (drawState.template === 'crown') {
+          // Crown outline
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.30, cy + u * 0.22);
+          ctx.lineTo(cx - u * 0.34, cy - u * 0.16);
+          ctx.lineTo(cx - u * 0.15, cy + u * 0.02);
+          ctx.lineTo(cx, cy - u * 0.28);
+          ctx.lineTo(cx + u * 0.15, cy + u * 0.02);
+          ctx.lineTo(cx + u * 0.34, cy - u * 0.16);
+          ctx.lineTo(cx + u * 0.30, cy + u * 0.22);
+          ctx.closePath();
+          ctx.stroke();
+          // Band & gems
+          ctx.beginPath(); ctx.moveTo(cx - u * 0.30, cy + u * 0.12); ctx.lineTo(cx + u * 0.30, cy + u * 0.12); ctx.stroke();
+          [-0.18, 0, 0.18].forEach(function (gx) {
+            ctx.beginPath(); ctx.arc(cx + gx * u, cy + u * 0.17, u * 0.028, 0, Math.PI * 2); ctx.stroke();
+          });
+          // Top pearls
+          [[-0.34, -0.19], [0, -0.31], [0.34, -0.19]].forEach(function (p) {
+            ctx.beginPath(); ctx.arc(cx + p[0] * u, cy + p[1] * u, u * 0.032, 0, Math.PI * 2); ctx.stroke();
+          });
+        } else if (drawState.template === 'cupcake') {
+          // Wrapper trapezoid
+          ctx.beginPath();
+          ctx.moveTo(cx - u * 0.24, cy + u * 0.04);
+          ctx.lineTo(cx + u * 0.24, cy + u * 0.04);
+          ctx.lineTo(cx + u * 0.17, cy + u * 0.32);
+          ctx.lineTo(cx - u * 0.17, cy + u * 0.32);
+          ctx.closePath();
+          ctx.stroke();
+          // Wrapper stripes
+          [-0.10, 0, 0.10].forEach(function (sx) {
+            ctx.beginPath(); ctx.moveTo(cx + sx * u, cy + u * 0.04); ctx.lineTo(cx + sx * 0.72 * u, cy + u * 0.32); ctx.stroke();
+          });
+          // Frosting puffs
+          ctx.beginPath();
+          ctx.arc(cx - u * 0.16, cy - u * 0.02, u * 0.10, Math.PI * 0.7, Math.PI * 2.1);
+          ctx.arc(cx, cy - u * 0.14, u * 0.14, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.arc(cx + u * 0.16, cy - u * 0.02, u * 0.10, Math.PI * 0.9, Math.PI * 2.3);
+          ctx.stroke();
+          // Cherry on top
+          ctx.beginPath(); ctx.arc(cx, cy - u * 0.31, u * 0.055, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, cy - u * 0.36); ctx.quadraticCurveTo(cx + u * 0.04, cy - u * 0.44, cx + u * 0.09, cy - u * 0.42); ctx.stroke();
+        }
+        // Alignment guide dots along center line in Mystery mode
+        if (drawState.mode === 'blind' && !drawState.revealed) {
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.75)';
+          [0.25, 0.5, 0.75].forEach(function (frac) {
+            ctx.beginPath();
+            ctx.arc(cx, h * frac, 4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        ctx.restore();
+      }
+
+      function renderStrokeOnCtx(ctx, s, w, h) {
+        if (!s || !s.points || !s.points.length) return;
+        ctx.save();
+        // Clip strictly to the stroke's assigned half
+        ctx.beginPath();
+        if (s.side === 'left') {
+          ctx.rect(0, 0, w / 2, h);
+        } else {
+          ctx.rect(w / 2, 0, w / 2, h);
+        }
+        ctx.clip();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = s.eraser ? '#09090b' : (s.color || '#38bdf8');
+        ctx.lineWidth = Math.max(2, (s.size || 6) * (w / 480));
+        if (s.glow && !s.eraser) {
+          ctx.shadowColor = s.color || '#38bdf8';
+          ctx.shadowBlur = Math.max(10, (s.size || 6) * 2.4);
+        }
+        ctx.beginPath();
+        s.points.forEach(function (p, i) {
+          const px = p.x * w;
+          const py = p.y * h;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        if (s.points.length === 1) {
+          ctx.lineTo(s.points[0].x * w + 0.5, s.points[0].y * h + 0.5);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderHalfDrawCanvas() {
+        if (!halfDrawCanvas || !halfDrawCtx) return;
+        const w = halfDrawCanvas.width;
+        const h = halfDrawCanvas.height;
+        halfDrawCtx.fillStyle = '#09090b';
+        halfDrawCtx.fillRect(0, 0, w, h);
+
+        // Draw uploaded photo underneath strokes, or vector outlines on top
+        if (drawState.template === 'photo' && drawState.photoImg) {
+          drawTemplateOverlay(halfDrawCtx, w, h);
+        }
+        drawState.strokes.forEach(function (s) { renderStrokeOnCtx(halfDrawCtx, s, w, h); });
+        if (drawState.currentStroke) {
+          renderStrokeOnCtx(halfDrawCtx, drawState.currentStroke, w, h);
+        }
+        if (drawState.template !== 'photo') {
+          drawTemplateOverlay(halfDrawCtx, w, h);
+        }
+      }
+
+      function updateHalfDrawUI() {
+        if (!drawLeftLabel) return;
+        const leftName = (state.mode === 'online' && state.onlineRole === 'O') ? state.peerName : (state.mode === 'local' ? (state.localNameX || 'Sudhanshu') : (state.myName || 'Sudhanshu'));
+        const rightName = (state.mode === 'online' && state.onlineRole === 'X') ? (state.connState === 'connected' ? state.peerName : 'Riya') : (state.mode === 'online' && state.onlineRole === 'O' ? state.myName : (state.mode === 'ai' ? 'AI Artist' : (state.localNameO || 'Riya')));
+
+        drawLeftLabel.textContent = '◀ ' + leftName + "'s Half";
+        drawRightLabel.textContent = rightName + "'s Half ▶";
+        drawSubtitle.textContent = 'Left: ' + leftName + ' · Right: ' + rightName;
+
+        const isBlind = drawState.mode === 'blind';
+        drawModeLiveBtn.className = !isBlind
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-black transition'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white transition';
+        drawModeBlindBtn.className = isBlind
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black transition'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-300 hover:text-white transition';
+
+        drawBlindStatus.classList.toggle('hidden', !isBlind);
+        drawDoneRevealBtn.classList.toggle('hidden', !isBlind);
+
+        const mySide = getMyDrawSide();
+        const hideLeft = isBlind && !drawState.revealed && mySide === 'right';
+        const hideRight = isBlind && !drawState.revealed && mySide === 'left';
+        drawCurtainLeft.classList.toggle('hidden', !hideLeft);
+        drawCurtainRight.classList.toggle('hidden', !hideRight);
+
+        if (isBlind) {
+          if (drawState.revealed) {
+            drawBlindStatus.textContent = '🎉 Revealed!';
+            drawDoneRevealBtn.textContent = '🙈 Hide Again';
+          } else {
+            const myDone = mySide === 'left' ? drawState.doneLeft : drawState.doneRight;
+            const otherDone = mySide === 'left' ? drawState.doneRight : drawState.doneLeft;
+            if (myDone && !otherDone) {
+              drawBlindStatus.textContent = 'Waiting for partner to tap Reveal...';
+              drawDoneRevealBtn.textContent = '⏳ Waiting...';
+            } else if (!myDone && otherDone) {
+              drawBlindStatus.textContent = 'Partner is ready! Tap Reveal!';
+              drawDoneRevealBtn.textContent = '✨ Reveal Now!';
+            } else {
+              drawBlindStatus.textContent = '🙈 Hidden until both tap Reveal';
+              drawDoneRevealBtn.textContent = '✨ Done & Reveal!';
+            }
+          }
+        }
+
+        // Local / AI controls visibility
+        const showLocalBar = state.mode === 'local' || state.mode === 'ai';
+        drawLocalControls.classList.toggle('hidden', !showLocalBar);
+        drawLocalControls.classList.toggle('flex', showLocalBar);
+        drawAiMirrorBtn.classList.toggle('hidden', state.mode !== 'ai');
+
+        drawSideLeftBtn.className = drawState.localSide === 'left'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-black'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-300 border border-white/12';
+        drawSideRightBtn.className = drawState.localSide === 'right'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-400 text-black'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-300 border border-white/12';
+
+        // Template button active state
+        document.querySelectorAll('.draw-tpl-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-tpl') === drawState.template;
+          btn.className = active
+            ? 'draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-black transition'
+            : 'draw-tpl-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-white/12 hover:bg-zinc-800 transition';
+        });
+
+        if (drawGlowBtn) {
+          drawGlowBtn.className = drawState.glow
+            ? 'px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-400 to-rose-400 text-black text-[11px] font-bold transition shadow'
+            : 'px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 transition';
+        }
+        drawEraserBtn.className = drawState.eraser
+          ? 'px-2.5 py-1 rounded-lg bg-amber-400 text-black text-[11px] font-bold transition'
+          : 'px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 transition';
+      }
+
+      function getNormalizedDrawPt(ev) {
+        const rect = halfDrawCanvas.getBoundingClientRect();
+        let x = (ev.clientX - rect.left) / rect.width;
+        let y = (ev.clientY - rect.top) / rect.height;
+        const side = getMyDrawSide();
+        if (side === 'left') x = Math.max(0, Math.min(0.5, x));
+        else x = Math.max(0.5, Math.min(1, x));
+        y = Math.max(0, Math.min(1, y));
+        return { x: Number(x.toFixed(4)), y: Number(y.toFixed(4)) };
+      }
+
+      if (halfDrawCanvas) {
+        halfDrawCanvas.addEventListener('pointerdown', function (ev) {
+          if (state.activeGame !== 'draw') return;
+          const rect = halfDrawCanvas.getBoundingClientRect();
+          const rawX = (ev.clientX - rect.left) / rect.width;
+          const mySide = getMyDrawSide();
+          if (mySide === 'left' && rawX > 0.52) {
+            showToast('Draw on the Left half! Right half is for your partner.');
+            return;
+          }
+          if (mySide === 'right' && rawX < 0.48) {
+            showToast('Draw on the Right half! Left half is for your partner.');
+            return;
+          }
+          ev.preventDefault();
+          halfDrawCanvas.setPointerCapture(ev.pointerId);
+          drawState.isDrawing = true;
+          drawState.currentStroke = {
+            id: 'st-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            side: mySide,
+            color: drawState.color,
+            size: drawState.size,
+            eraser: drawState.eraser,
+            glow: drawState.glow,
+            points: [getNormalizedDrawPt(ev)]
+          };
+          renderHalfDrawCanvas();
+        });
+
+        halfDrawCanvas.addEventListener('pointermove', function (ev) {
+          if (!drawState.isDrawing || !drawState.currentStroke) return;
+          ev.preventDefault();
+          const pt = getNormalizedDrawPt(ev);
+          const pts = drawState.currentStroke.points;
+          const last = pts[pts.length - 1];
+          if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) > 0.005) {
+            pts.push(pt);
+            renderHalfDrawCanvas();
+          }
+        });
+
+        function finishHalfStroke() {
+          if (!drawState.isDrawing || !drawState.currentStroke) return;
+          const finished = drawState.currentStroke;
+          drawState.isDrawing = false;
+          drawState.currentStroke = null;
+          drawState.strokes.push(finished);
+          renderHalfDrawCanvas();
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_stroke', stroke: finished });
+          }
+        }
+        halfDrawCanvas.addEventListener('pointerup', finishHalfStroke);
+        halfDrawCanvas.addEventListener('pointercancel', finishHalfStroke);
+      }
+
+      document.querySelectorAll('.draw-color-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          drawState.color = btn.getAttribute('data-color') || '#38bdf8';
+          drawState.eraser = false;
+          document.querySelectorAll('.draw-color-btn').forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-white', 'scale-110');
+          });
+          btn.classList.add('ring-2', 'ring-white', 'scale-110');
+          updateHalfDrawUI();
+        });
+      });
+
+      if (drawBrushSize) {
+        drawBrushSize.addEventListener('input', function () {
+          drawState.size = Number(drawBrushSize.value) || 6;
+        });
+      }
+
+      if (drawGlowBtn) {
+        drawGlowBtn.addEventListener('click', function () {
+          drawState.glow = !drawState.glow;
+          if (drawState.glow) drawState.eraser = false;
+          updateHalfDrawUI();
+        });
+      }
+
+      if (drawEraserBtn) {
+        drawEraserBtn.addEventListener('click', function () {
+          drawState.eraser = !drawState.eraser;
+          updateHalfDrawUI();
+        });
+      }
+
+      document.querySelectorAll('.draw-tpl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tpl = btn.getAttribute('data-tpl') || 'blank';
+          drawState.template = tpl;
+          drawState.photoImg = null;
+          drawState.photoDataUrl = '';
+          updateHalfDrawUI();
+          renderHalfDrawCanvas();
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_ctrl', action: 'template', template: tpl });
+          }
+        });
+      });
+
+      if (drawPhotoInput) {
+        drawPhotoInput.addEventListener('change', function (ev) {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            const img = new Image();
+            img.onload = function () {
+              // Compress to lightweight JPEG so it syncs cleanly over PeerJS/relay
+              const c = document.createElement('canvas');
+              const maxW = 480;
+              const scale = Math.min(1, maxW / img.width);
+              c.width = Math.round(img.width * scale);
+              c.height = Math.round(img.height * scale);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              const compressed = c.toDataURL('image/jpeg', 0.65);
+              const loaded = new Image();
+              loaded.onload = function () {
+                drawState.template = 'photo';
+                drawState.photoImg = loaded;
+                drawState.photoDataUrl = compressed;
+                updateHalfDrawUI();
+                renderHalfDrawCanvas();
+                if (state.mode === 'online' && state.connState === 'connected') {
+                  sendPeerMessage({ type: 'draw_ctrl', action: 'photo', dataUrl: compressed });
+                }
+                showToast('Loaded shared picture! Color your half together.');
+              };
+              loaded.src = compressed;
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+          drawPhotoInput.value = '';
+        });
+      }
+
+      if (drawModeLiveBtn && drawModeBlindBtn) {
+        drawModeLiveBtn.addEventListener('click', function () {
+          drawState.mode = 'live';
+          drawState.doneLeft = false;
+          drawState.doneRight = false;
+          drawState.revealed = false;
+          updateHalfDrawUI();
+          renderHalfDrawCanvas();
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_ctrl', action: 'mode', mode: 'live' });
+          }
+        });
+        drawModeBlindBtn.addEventListener('click', function () {
+          drawState.mode = 'blind';
+          drawState.doneLeft = false;
+          drawState.doneRight = false;
+          drawState.revealed = false;
+          updateHalfDrawUI();
+          renderHalfDrawCanvas();
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_ctrl', action: 'mode', mode: 'blind' });
+          }
+        });
+      }
+
+      if (drawSideLeftBtn && drawSideRightBtn) {
+        drawSideLeftBtn.addEventListener('click', function () {
+          drawState.localSide = 'left';
+          updateHalfDrawUI();
+        });
+        drawSideRightBtn.addEventListener('click', function () {
+          drawState.localSide = 'right';
+          updateHalfDrawUI();
+        });
+      }
+
+      if (drawAiMirrorBtn) {
+        drawAiMirrorBtn.addEventListener('click', function () {
+          // Mirror the player's left-half strokes artistically onto the right half in rose/violet!
+          const leftStrokes = drawState.strokes.filter(function (s) { return s.side === 'left' && !s.eraser; });
+          if (!leftStrokes.length) {
+            showToast('Draw something on the Left half first so AI can complete the Right half!');
+            return;
+          }
+          const aiPalette = ['#fb7185', '#f472b6', '#a78bfa', '#facc15'];
+          leftStrokes.forEach(function (s, idx) {
+            const mirrored = {
+              id: 'ai-' + Date.now() + '-' + idx,
+              side: 'right',
+              color: aiPalette[idx % aiPalette.length],
+              size: s.size,
+              eraser: false,
+              points: s.points.map(function (p) { return { x: Number((1 - p.x).toFixed(4)), y: p.y }; })
+            };
+            drawState.strokes.push(mirrored);
+          });
+          drawState.doneRight = true;
+          if (drawState.mode === 'blind') drawState.revealed = true;
+          updateHalfDrawUI();
+          renderHalfDrawCanvas();
+          playWinSound();
+          showToast('AI completed the Right half!');
+        });
+      }
+
+      if (drawUndoBtn) {
+        drawUndoBtn.addEventListener('click', function () {
+          const mySide = getMyDrawSide();
+          for (let i = drawState.strokes.length - 1; i >= 0; i--) {
+            if (drawState.strokes[i].side === mySide) {
+              const removed = drawState.strokes.splice(i, 1)[0];
+              renderHalfDrawCanvas();
+              if (state.mode === 'online' && state.connState === 'connected') {
+                sendPeerMessage({ type: 'draw_ctrl', action: 'undo', strokeId: removed.id });
+              }
+              return;
+            }
+          }
+        });
+      }
+
+      if (drawClearMineBtn) {
+        drawClearMineBtn.addEventListener('click', function () {
+          const mySide = getMyDrawSide();
+          drawState.strokes = drawState.strokes.filter(function (s) { return s.side !== mySide; });
+          renderHalfDrawCanvas();
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_ctrl', action: 'clear_side', side: mySide });
+          }
+        });
+      }
+
+      if (drawDoneRevealBtn) {
+        drawDoneRevealBtn.addEventListener('click', function () {
+          if (drawState.revealed) {
+            drawState.revealed = false;
+            drawState.doneLeft = false;
+            drawState.doneRight = false;
+            updateHalfDrawUI();
+            renderHalfDrawCanvas();
+            if (state.mode === 'online' && state.connState === 'connected') {
+              sendPeerMessage({ type: 'draw_ctrl', action: 'hide_again' });
+            }
+            return;
+          }
+          const mySide = getMyDrawSide();
+          if (state.mode !== 'online') {
+            drawState.doneLeft = true;
+            drawState.doneRight = true;
+            drawState.revealed = true;
+            playWinSound();
+            updateHalfDrawUI();
+            renderHalfDrawCanvas();
+            return;
+          }
+          if (mySide === 'left') drawState.doneLeft = true;
+          else drawState.doneRight = true;
+          if (drawState.doneLeft && drawState.doneRight) {
+            drawState.revealed = true;
+            playWinSound();
+            showToast('🎉 Both halves revealed!');
+          }
+          updateHalfDrawUI();
+          renderHalfDrawCanvas();
+          if (state.connState === 'connected') {
+            sendPeerMessage({ type: 'draw_ctrl', action: 'done', side: mySide });
+          }
+        });
+      }
+
+      if (drawSavePngBtn) {
+        drawSavePngBtn.addEventListener('click', function () {
+          if (!halfDrawCanvas) return;
+          const prevRev = drawState.revealed;
+          drawState.revealed = true;
+          renderHalfDrawCanvas();
+          const url = halfDrawCanvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'sudhanshu-riya-half-and-half.png';
+          a.click();
+          drawState.revealed = prevRev;
+          renderHalfDrawCanvas();
+          showToast('Saved your combined drawing! 📸');
+        });
+      }
+
+      function handleRemoteDrawStroke(msg) {
+        if (!msg.stroke) return;
+        drawState.strokes.push(msg.stroke);
+        renderHalfDrawCanvas();
+      }
+
+      function handleRemoteDrawCtrl(msg) {
+        if (msg.action === 'template' && msg.template) {
+          drawState.template = msg.template;
+          drawState.photoImg = null;
+          drawState.photoDataUrl = '';
+        } else if (msg.action === 'photo' && msg.dataUrl) {
+          const img = new Image();
+          img.onload = function () {
+            drawState.template = 'photo';
+            drawState.photoImg = img;
+            drawState.photoDataUrl = msg.dataUrl;
+            updateHalfDrawUI();
+            renderHalfDrawCanvas();
+          };
+          img.src = msg.dataUrl;
+          showToast(state.peerName + ' uploaded a picture to color together!');
+          return;
+        } else if (msg.action === 'mode') {
+          drawState.mode = msg.mode === 'blind' ? 'blind' : 'live';
+          drawState.doneLeft = false;
+          drawState.doneRight = false;
+          drawState.revealed = false;
+        } else if (msg.action === 'undo' && msg.strokeId) {
+          drawState.strokes = drawState.strokes.filter(function (s) { return s.id !== msg.strokeId; });
+        } else if (msg.action === 'clear_side' && msg.side) {
+          drawState.strokes = drawState.strokes.filter(function (s) { return s.side !== msg.side; });
+        } else if (msg.action === 'done' && msg.side) {
+          if (msg.side === 'left') drawState.doneLeft = true;
+          if (msg.side === 'right') drawState.doneRight = true;
+          if (drawState.doneLeft && drawState.doneRight) {
+            drawState.revealed = true;
+            playWinSound();
+            showToast('🎉 Both halves revealed!');
+          } else {
+            showToast(state.peerName + ' finished their half! Tap Reveal when ready.');
+          }
+        } else if (msg.action === 'hide_again') {
+          drawState.revealed = false;
+          drawState.doneLeft = false;
+          drawState.doneRight = false;
+        }
+        updateHalfDrawUI();
+        renderHalfDrawCanvas();
+      }
+
+      // ==========================================================
+      // GAME 4: THUMB FIGHT (ONLINE 2P + LOCAL 2P + VS AI)
+      // ==========================================================
+      const thumbRingCanvas = document.getElementById('thumbRingCanvas');
+      const thumbRingCtx = thumbRingCanvas ? thumbRingCanvas.getContext('2d') : null;
+      const thumbCardP1 = document.getElementById('thumbCardP1');
+      const thumbCardP2 = document.getElementById('thumbCardP2');
+      const thumbBadgeYou1 = document.getElementById('thumbBadgeYou1');
+      const thumbBadgeYou2 = document.getElementById('thumbBadgeYou2');
+      const thumbNameP1 = document.getElementById('thumbNameP1');
+      const thumbNameP2 = document.getElementById('thumbNameP2');
+      const thumbScoreP1 = document.getElementById('thumbScoreP1');
+      const thumbScoreP2 = document.getElementById('thumbScoreP2');
+      const thumbRoundLabel = document.getElementById('thumbRoundLabel');
+      const thumbTimerText = document.getElementById('thumbTimerText');
+      const thumbStatusDot = document.getElementById('thumbStatusDot');
+      const thumbStatusText = document.getElementById('thumbStatusText');
+      const thumbLiveBadge = document.getElementById('thumbLiveBadge');
+      const thumbBarName1 = document.getElementById('thumbBarName1');
+      const thumbBarName2 = document.getElementById('thumbBarName2');
+      const thumbStaminaTxt1 = document.getElementById('thumbStaminaTxt1');
+      const thumbStaminaTxt2 = document.getElementById('thumbStaminaTxt2');
+      const thumbStaminaBar1 = document.getElementById('thumbStaminaBar1');
+      const thumbStaminaBar2 = document.getElementById('thumbStaminaBar2');
+      const thumbPinLabel = document.getElementById('thumbPinLabel');
+      const thumbPinFill = document.getElementById('thumbPinFill');
+      const thumbCountdownOverlay = document.getElementById('thumbCountdownOverlay');
+      const thumbCountdownText = document.getElementById('thumbCountdownText');
+      const thumbSingleControls = document.getElementById('thumbSingleControls');
+      const thumbLocalControls = document.getElementById('thumbLocalControls');
+      const thumbStrikeBtn = document.getElementById('thumbStrikeBtn');
+      const thumbDodgeBtn = document.getElementById('thumbDodgeBtn');
+      const thumbP1StrikeBtn = document.getElementById('thumbP1StrikeBtn');
+      const thumbP1DodgeBtn = document.getElementById('thumbP1DodgeBtn');
+      const thumbP2StrikeBtn = document.getElementById('thumbP2StrikeBtn');
+      const thumbP2DodgeBtn = document.getElementById('thumbP2DodgeBtn');
+      const thumbStartBtn = document.getElementById('thumbStartBtn');
+      const thumbResetBtn = document.getElementById('thumbResetBtn');
+
+      const thumbState = {
+        phase: 'idle', // 'idle' | 'countdown' | 'active' | 'ended'
+        round: 1,
+        scores: { p1: 0, p2: 0 },
+        pinPos: 50, // 0 = P1 pins P2 (P1 wins), 100 = P2 pins P1 (P2 wins)
+        stamina1: 100,
+        stamina2: 100,
+        pose1: 'ready', // 'ready' | 'strike' | 'dodge' | 'stun'
+        pose2: 'ready',
+        poseUntil1: 0,
+        poseUntil2: 0,
+        winner: null,
+        hitFlash: 0,
+        aiTimer: null,
+        loopHandle: null
+      };
+
+      function resizeThumbCanvas() {
+        if (!thumbRingCanvas) return;
+        const rect = thumbRingCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        thumbRingCanvas.width = Math.round(rect.width * dpr);
+        thumbRingCanvas.height = Math.round(rect.height * dpr);
+        drawThumbRing();
+      }
+
+      function drawThumbCharacter(ctx, x, y, dir, colorMain, colorLight, pose, label, isPinned) {
+        ctx.save();
+        ctx.translate(x, y);
+        let rot = dir === 1 ? 0.14 : -0.14;
+        let offsetY = 0;
+        let offsetX = 0;
+        if (pose === 'strike') {
+          rot = dir === 1 ? 0.65 : -0.65;
+          offsetX = dir * 24;
+          offsetY = -6;
+        } else if (pose === 'dodge') {
+          rot = dir === 1 ? -0.35 : 0.35;
+          offsetX = -dir * 18;
+          offsetY = 22;
+        } else if (pose === 'stun') {
+          rot = dir === 1 ? -0.18 : 0.18;
+          offsetY = 10;
+        }
+        if (isPinned) {
+          rot = dir === 1 ? -0.85 : 0.85;
+          offsetY = 26;
+        }
+        ctx.translate(offsetX, offsetY);
+        ctx.rotate(rot);
+
+        // Thumb body
+        ctx.fillStyle = colorMain;
+        ctx.beginPath();
+        ctx.roundRect(-28, -58, 56, 98, 28);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Thumbnail
+        ctx.fillStyle = colorLight;
+        ctx.beginPath();
+        ctx.roundRect(-16, -48, 32, 26, 12);
+        ctx.fill();
+
+        // Cute wrestler headband
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(-28, -16, 56, 10);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(-28, -13, 56, 4);
+
+        // Determined eyes
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath(); ctx.arc(-9, -3, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(9, -3, 3.5, 0, Math.PI * 2); ctx.fill();
+
+        // Mouth
+        ctx.strokeStyle = '#09090b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (pose === 'strike') {
+          ctx.arc(0, 10, 6, 0, Math.PI * 2);
+        } else if (pose === 'stun' || isPinned) {
+          ctx.arc(0, 14, 6, Math.PI, 0);
+        } else {
+          ctx.moveTo(-6, 9); ctx.lineTo(6, 9);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Floating name tag
+        ctx.save();
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x, y + 66);
+        ctx.restore();
+      }
+
+      function drawThumbRing() {
+        if (!thumbRingCanvas || !thumbRingCtx) return;
+        const ctx = thumbRingCtx;
+        const w = thumbRingCanvas.width;
+        const h = thumbRingCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Ring mat
+        const grad = ctx.createRadialGradient(w / 2, h * 0.55, 10, w / 2, h * 0.55, w * 0.55);
+        grad.addColorStop(0, '#181824');
+        grad.addColorStop(1, '#050507');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ring ropes
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        [0.24, 0.42, 0.60].forEach(function (f) {
+          ctx.beginPath(); ctx.moveTo(0, h * f); ctx.lineTo(w, h * f); ctx.stroke();
+        });
+
+        // Arena mat ellipse
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.beginPath();
+        ctx.ellipse(w / 2, h * 0.78, w * 0.42, h * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.stroke();
+
+        // Scale to logical space so it fits cleanly on mobile and desktop
+        const scale = Math.min(w / 460, h / 250);
+        ctx.save();
+        ctx.translate(w / 2, h * 0.56);
+        ctx.scale(scale, scale);
+
+        // Shift thumbs slightly based on pinPos (0..100)
+        const shift = ((thumbState.pinPos - 50) / 50) * 48;
+        const p1Name = thumbNameP1 ? thumbNameP1.textContent : 'Sudhanshu';
+        const p2Name = thumbNameP2 ? thumbNameP2.textContent : 'Riya';
+
+        drawThumbCharacter(ctx, -95 + shift * 0.4, 0, 1, '#38bdf8', '#bae6fd', thumbState.pose1, p1Name, thumbState.winner === 'p2');
+        drawThumbCharacter(ctx, 95 + shift * 0.4, 0, -1, '#fb7185', '#fecdd3', thumbState.pose2, p2Name, thumbState.winner === 'p1');
+
+        // Clash spark
+        if (thumbState.hitFlash > 0) {
+          ctx.fillStyle = 'rgba(250, 204, 21, ' + Math.min(1, thumbState.hitFlash) + ')';
+          ctx.beginPath();
+          ctx.arc(shift * 0.4, -18, 18 * thumbState.hitFlash, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function updateThumbUI() {
+        if (!thumbNameP1) return;
+        if (state.mode === 'online') {
+          if (state.onlineRole === 'X') {
+            thumbNameP1.textContent = state.myName;
+            thumbNameP2.textContent = state.connState === 'connected' ? state.peerName : 'Waiting...';
+            thumbBadgeYou1.classList.remove('hidden');
+            thumbBadgeYou2.classList.add('hidden');
+          } else if (state.onlineRole === 'O') {
+            thumbNameP1.textContent = state.connState === 'connected' ? state.peerName : 'Sudhanshu';
+            thumbNameP2.textContent = state.myName;
+            thumbBadgeYou1.classList.add('hidden');
+            thumbBadgeYou2.classList.remove('hidden');
+          } else {
+            thumbNameP1.textContent = 'Sudhanshu';
+            thumbNameP2.textContent = 'Riya';
+            thumbBadgeYou1.classList.add('hidden');
+            thumbBadgeYou2.classList.add('hidden');
+          }
+        } else if (state.mode === 'local') {
+          thumbNameP1.textContent = state.localNameX || 'Sudhanshu';
+          thumbNameP2.textContent = state.localNameO || 'Riya';
+          thumbBadgeYou1.classList.add('hidden');
+          thumbBadgeYou2.classList.add('hidden');
+        } else {
+          thumbNameP1.textContent = state.myName || 'Sudhanshu';
+          thumbNameP2.textContent = 'AI Thumb';
+          thumbBadgeYou1.classList.remove('hidden');
+          thumbBadgeYou2.classList.add('hidden');
+        }
+
+        thumbBarName1.textContent = thumbNameP1.textContent;
+        thumbBarName2.textContent = thumbNameP2.textContent;
+        thumbScoreP1.textContent = String(thumbState.scores.p1);
+        thumbScoreP2.textContent = String(thumbState.scores.p2);
+        thumbRoundLabel.textContent = 'Round ' + thumbState.round;
+        thumbStaminaBar1.style.width = Math.round(thumbState.stamina1) + '%';
+        thumbStaminaBar2.style.width = Math.round(thumbState.stamina2) + '%';
+        thumbStaminaTxt1.textContent = Math.round(thumbState.stamina1) + '%';
+        thumbStaminaTxt2.textContent = Math.round(thumbState.stamina2) + '%';
+        thumbPinFill.style.width = Math.max(0, Math.min(100, thumbState.pinPos)) + '%';
+
+        const isLocal = state.mode === 'local';
+        thumbSingleControls.classList.toggle('hidden', isLocal);
+        thumbSingleControls.classList.toggle('grid', !isLocal);
+        thumbLocalControls.classList.toggle('hidden', !isLocal);
+        thumbLocalControls.classList.toggle('grid', isLocal);
+
+        const isConnected = state.connState === 'connected';
+        thumbLiveBadge.classList.toggle('hidden', !(state.mode === 'online' && isConnected));
+        thumbCardP1.classList.toggle('glow-x', thumbState.winner === 'p1');
+        thumbCardP2.classList.toggle('glow-o', thumbState.winner === 'p2');
+
+        if (thumbState.pinPos < 35) {
+          thumbPinLabel.textContent = thumbNameP1.textContent + ' pinning!';
+        } else if (thumbState.pinPos > 65) {
+          thumbPinLabel.textContent = thumbNameP2.textContent + ' pinning!';
+        } else {
+          thumbPinLabel.textContent = thumbState.phase === 'active' ? 'Fight On!' : 'Ready';
+        }
+
+        const disableBtns = thumbState.phase !== 'active';
+        [thumbStrikeBtn, thumbDodgeBtn, thumbP1StrikeBtn, thumbP1DodgeBtn, thumbP2StrikeBtn, thumbP2DodgeBtn].forEach(function (b) {
+          if (b) b.disabled = disableBtns;
+        });
+        thumbStartBtn.textContent = thumbState.phase === 'ended' ? '🔔 Next Round' : (thumbState.phase === 'active' ? '⚔️ Fighting...' : '🔔 Start Fight!');
+        thumbStartBtn.disabled = thumbState.phase === 'active' || thumbState.phase === 'countdown';
+
+        if (thumbState.phase === 'ended' && thumbState.winner) {
+          const wName = thumbState.winner === 'p1' ? thumbNameP1.textContent : thumbNameP2.textContent;
+          thumbStatusDot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (thumbState.winner === 'p1' ? 'bg-sky-400' : 'bg-rose-400');
+          thumbStatusText.textContent = '🏆 ' + wName + ' pinned the opponent! 1-2-3 WIN!';
+        } else if (thumbState.phase === 'active') {
+          thumbStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 pulse-dot';
+          thumbStatusText.textContent = 'FIGHT! Mash Strike to pin, or Dodge to counter!';
+        } else {
+          thumbStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          thumbStatusText.textContent = 'Tap Start Fight to declare a Thumb War!';
+        }
+        drawThumbRing();
+      }
+
+      function applyThumbAction(player, action, fromPeer) {
+        if (thumbState.phase !== 'active') return;
+        const now = performance.now();
+        const isP1 = player === 'p1';
+        const myStam = isP1 ? thumbState.stamina1 : thumbState.stamina2;
+        const oppPose = isP1 ? thumbState.pose2 : thumbState.pose1;
+
+        if (action === 'strike') {
+          if (myStam < 14) return;
+          if (isP1) {
+            thumbState.stamina1 = Math.max(0, thumbState.stamina1 - 16);
+            thumbState.pose1 = 'strike';
+            thumbState.poseUntil1 = now + 260;
+          } else {
+            thumbState.stamina2 = Math.max(0, thumbState.stamina2 - 16);
+            thumbState.pose2 = 'strike';
+            thumbState.poseUntil2 = now + 260;
+          }
+
+          if (oppPose === 'dodge') {
+            // Opponent dodged -> striker gets countered!
+            playTone(520, 0.06, 'sine', 0.08);
+            if (isP1) {
+              thumbState.pose1 = 'stun';
+              thumbState.poseUntil1 = now + 450;
+              thumbState.pinPos = Math.min(100, thumbState.pinPos + 10);
+            } else {
+              thumbState.pose2 = 'stun';
+              thumbState.poseUntil2 = now + 450;
+              thumbState.pinPos = Math.max(0, thumbState.pinPos - 10);
+            }
+          } else {
+            // Clean hit! Push pin meter toward winning edge
+            playMoveSound(isP1 ? 'X' : 'O');
+            thumbState.hitFlash = 1;
+            const power = oppPose === 'stun' ? 16 : 11;
+            thumbState.pinPos = isP1
+              ? Math.max(0, thumbState.pinPos - power)
+              : Math.min(100, thumbState.pinPos + power);
+          }
+        } else if (action === 'dodge') {
+          if (myStam < 10) return;
+          playTone(520, 0.06, 'sine', 0.08);
+          if (isP1) {
+            thumbState.stamina1 = Math.max(0, thumbState.stamina1 - 10);
+            thumbState.pose1 = 'dodge';
+            thumbState.poseUntil1 = now + 380;
+            // Escape pressure if being pinned
+            if (thumbState.pinPos > 55) thumbState.pinPos = Math.max(50, thumbState.pinPos - 7);
+          } else {
+            thumbState.stamina2 = Math.max(0, thumbState.stamina2 - 10);
+            thumbState.pose2 = 'dodge';
+            thumbState.poseUntil2 = now + 380;
+            if (thumbState.pinPos < 45) thumbState.pinPos = Math.min(50, thumbState.pinPos + 7);
+          }
+        }
+
+        if (!fromPeer && state.mode === 'online' && state.connState === 'connected') {
+          sendPeerMessage({ type: 'thumb_event', action: action, player: player, pinPos: thumbState.pinPos });
+        }
+
+        // Check win
+        if (thumbState.pinPos <= 2) {
+          finishThumbRound('p1', fromPeer);
+        } else if (thumbState.pinPos >= 98) {
+          finishThumbRound('p2', fromPeer);
+        } else {
+          updateThumbUI();
+        }
+      }
+
+      function finishThumbRound(winner, fromPeer) {
+        if (thumbState.phase === 'ended') return;
+        thumbState.phase = 'ended';
+        thumbState.winner = winner;
+        if (winner === 'p1') thumbState.scores.p1 += 1;
+        else thumbState.scores.p2 += 1;
+        if (thumbState.aiTimer) { clearInterval(thumbState.aiTimer); thumbState.aiTimer = null; }
+        playWinSound();
+        const wName = winner === 'p1' ? thumbNameP1.textContent : thumbNameP2.textContent;
+        const lName = winner === 'p1' ? thumbNameP2.textContent : thumbNameP1.textContent;
+        state.chronicle.unshift({
+          round: thumbState.round,
+          mode: 'Thumb Fight',
+          outcome: wName + ' pinned ' + lName + ' 👍',
+          accent: winner === 'p1' ? 'text-sky-400' : 'text-rose-400'
+        });
+        if (state.chronicle.length > 20) state.chronicle.pop();
+        renderChronicle();
+        if (!fromPeer && state.mode === 'online' && state.connState === 'connected') {
+          sendPeerMessage({ type: 'thumb_event', action: 'win', winner: winner });
+        }
+        updateThumbUI();
+      }
+
+      function startThumbFight(fromPeer) {
+        if (state.mode === 'online' && state.connState !== 'connected') {
+          showToast('Create or join an online room first!');
+          return;
+        }
+        if (thumbState.phase === 'ended') thumbState.round += 1;
+        thumbState.phase = 'countdown';
+        thumbState.pinPos = 50;
+        thumbState.stamina1 = 100;
+        thumbState.stamina2 = 100;
+        thumbState.pose1 = 'ready';
+        thumbState.pose2 = 'ready';
+        thumbState.winner = null;
+        if (thumbState.aiTimer) { clearInterval(thumbState.aiTimer); thumbState.aiTimer = null; }
+
+        if (!fromPeer && state.mode === 'online' && state.connState === 'connected') {
+          sendPeerMessage({ type: 'thumb_event', action: 'start', round: thumbState.round });
+        }
+
+        thumbCountdownOverlay.classList.remove('hidden');
+        const steps = ['1 - 2 - 3 - 4!', 'I DECLARE A...', 'THUMB WAR! 👍'];
+        let stepIdx = 0;
+        thumbCountdownText.textContent = steps[0];
+        playTone(520, 0.06, 'sine', 0.08);
+        updateThumbUI();
+
+        const cdInt = setInterval(function () {
+          stepIdx += 1;
+          if (stepIdx < steps.length) {
+            thumbCountdownText.textContent = steps[stepIdx];
+            playTone(520, 0.06, 'sine', 0.08);
+          } else {
+            clearInterval(cdInt);
+            thumbCountdownOverlay.classList.add('hidden');
+            thumbState.phase = 'active';
+            playNotifySound();
+            updateThumbUI();
+
+            if (state.mode === 'ai') {
+              const aiMs = state.aiDifficulty === 'unbeatable' ? 420 : (state.aiDifficulty === 'medium' ? 620 : 880);
+              thumbState.aiTimer = setInterval(function () {
+                if (thumbState.phase !== 'active' || state.activeGame !== 'thumb') return;
+                const r = Math.random();
+                if (thumbState.pose1 === 'strike' && r < 0.45) {
+                  applyThumbAction('p2', 'dodge', true);
+                } else if (r < 0.78) {
+                  applyThumbAction('p2', 'strike', true);
+                } else {
+                  applyThumbAction('p2', 'dodge', true);
+                }
+              }, aiMs);
+            }
+          }
+        }, 650);
+      }
+
+      function tickThumbLoop() {
+        const now = performance.now();
+        if (thumbState.phase === 'active') {
+          thumbState.stamina1 = Math.min(100, thumbState.stamina1 + 0.55);
+          thumbState.stamina2 = Math.min(100, thumbState.stamina2 + 0.55);
+          if (thumbState.pose1 !== 'ready' && now > thumbState.poseUntil1) thumbState.pose1 = 'ready';
+          if (thumbState.pose2 !== 'ready' && now > thumbState.poseUntil2) thumbState.pose2 = 'ready';
+          if (thumbState.hitFlash > 0) thumbState.hitFlash = Math.max(0, thumbState.hitFlash - 0.08);
+          if (state.activeGame === 'thumb') {
+            thumbStaminaBar1.style.width = Math.round(thumbState.stamina1) + '%';
+            thumbStaminaBar2.style.width = Math.round(thumbState.stamina2) + '%';
+            thumbStaminaTxt1.textContent = Math.round(thumbState.stamina1) + '%';
+            thumbStaminaTxt2.textContent = Math.round(thumbState.stamina2) + '%';
+            drawThumbRing();
+          }
+        }
+        thumbState.loopHandle = requestAnimationFrame(tickThumbLoop);
+      }
+      thumbState.loopHandle = requestAnimationFrame(tickThumbLoop);
+
+      function handleRemoteThumbEvent(msg) {
+        if (msg.action === 'start') {
+          if (typeof msg.round === 'number') thumbState.round = msg.round;
+          startThumbFight(true);
+        } else if (msg.action === 'reset') {
+          thumbState.scores = { p1: 0, p2: 0 };
+          thumbState.round = 1;
+          thumbState.phase = 'idle';
+          thumbState.pinPos = 50;
+          thumbState.winner = null;
+          updateThumbUI();
+        } else if (msg.action === 'win' && (msg.winner === 'p1' || msg.winner === 'p2')) {
+          finishThumbRound(msg.winner, true);
+        } else if ((msg.action === 'strike' || msg.action === 'dodge') && (msg.player === 'p1' || msg.player === 'p2')) {
+          applyThumbAction(msg.player, msg.action, true);
+        }
+      }
+
+      if (gameTabDraw) gameTabDraw.addEventListener('click', function () { switchActiveGame('draw', false); });
+      if (gameTabThumb) gameTabThumb.addEventListener('click', function () { switchActiveGame('thumb', false); });
+
+      if (thumbStartBtn) thumbStartBtn.addEventListener('click', function () { startThumbFight(false); });
+      if (thumbResetBtn) {
+        thumbResetBtn.addEventListener('click', function () {
+          thumbState.scores = { p1: 0, p2: 0 };
+          thumbState.round = 1;
+          thumbState.phase = 'idle';
+          thumbState.pinPos = 50;
+          thumbState.winner = null;
+          if (state.mode === 'online' && state.connState === 'connected') {
+            sendPeerMessage({ type: 'thumb_event', action: 'reset' });
+          }
+          updateThumbUI();
+        });
+      }
+
+      if (thumbStrikeBtn) {
+        thumbStrikeBtn.addEventListener('click', function () {
+          const p = (state.mode === 'online' && state.onlineRole === 'O') ? 'p2' : 'p1';
+          applyThumbAction(p, 'strike', false);
+        });
+      }
+      if (thumbDodgeBtn) {
+        thumbDodgeBtn.addEventListener('click', function () {
+          const p = (state.mode === 'online' && state.onlineRole === 'O') ? 'p2' : 'p1';
+          applyThumbAction(p, 'dodge', false);
+        });
+      }
+      if (thumbP1StrikeBtn) thumbP1StrikeBtn.addEventListener('click', function () { applyThumbAction('p1', 'strike', false); });
+      if (thumbP1DodgeBtn) thumbP1DodgeBtn.addEventListener('click', function () { applyThumbAction('p1', 'dodge', false); });
+      if (thumbP2StrikeBtn) thumbP2StrikeBtn.addEventListener('click', function () { applyThumbAction('p2', 'strike', false); });
+      if (thumbP2DodgeBtn) thumbP2DodgeBtn.addEventListener('click', function () { applyThumbAction('p2', 'dodge', false); });
+
+      window.addEventListener('keydown', function (ev) {
+        if (state.activeGame !== 'thumb' || thumbState.phase !== 'active') return;
+        const tag = ev.target && ev.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const k = ev.key.toLowerCase();
+        if (state.mode === 'local') {
+          if (k === 'a') applyThumbAction('p1', 'strike', false);
+          else if (k === 's') applyThumbAction('p1', 'dodge', false);
+          else if (k === 'k') applyThumbAction('p2', 'strike', false);
+          else if (k === 'l') applyThumbAction('p2', 'dodge', false);
+        } else {
+          const p = (state.mode === 'online' && state.onlineRole === 'O') ? 'p2' : 'p1';
+          if (k === ' ' || k === 'enter') { ev.preventDefault(); applyThumbAction(p, 'strike', false); }
+          else if (k === 'shift' || k === 'd') applyThumbAction(p, 'dodge', false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeGame === 'draw') resizeHalfDrawCanvas();
+        if (state.activeGame === 'thumb') resizeThumbCanvas();
+      });
+
     })();
   </script>
 </body>

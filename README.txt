@@ -1,9 +1,13 @@
-X & Zero + Rock Paper Scissors — A Game for Sudhanshu & Riya
-Created by Sudhanshu Kunwar
-==============================================================
+A Game for Sudhanshu & Riya — Created by Sudhanshu Kunwar
+=========================================================
 
-How to Play Online (Simple 6-Digit Room Code):
-1. Extract this ZIP folder and open index.html in any modern web browser.
-2. Sudhanshu (Host) clicks "Generate Random Room Code" to get a 6-digit number (e.g. 482915).
-3. Riya (Guest) clicks "2. Join Room (0)", types that 6-digit number, and clicks "Join Room & Play".
-4. Both players connect automatically and can play X & Zero, Rock Paper Scissors, chat live, and play their personal song!
+IMPORTANT — Copy BOTH index.html AND _headers into your x-and-zero-sudhanshu-riya folder!
+(_headers tells Netlify to send Referrer-Policy: strict-origin-when-cross-origin so YouTube plays inside the page without Error 153.)
+
+How to publish on GitHub + Netlify:
+1. Extract index.html AND _headers into your x-and-zero-sudhanshu-riya folder.
+2. Run:
+   git add .
+   git commit -m "Fix YouTube in-page player with Netlify headers"
+   git push
+3. Wait ~20 seconds and test a YouTube link on https://fungamexandzero.netlify.app/
