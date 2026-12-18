@@ -917,15 +917,32 @@
             <input id="personalSongInput" type="file" accept="audio/*" multiple class="hidden" />
           </div>
 
-          <!-- Search Any Song OR Paste YouTube / Spotify Link -->
-          <form id="musicSearchForm" class="flex gap-1.5">
-            <input id="musicSearchInput" type="text" placeholder="Search full song or paste YouTube / Spotify link..."
-              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-rose-400 transition" />
-            <button id="musicSearchBtn" type="submit"
-              class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-rose-400 text-black font-bold text-xs hover:brightness-110 transition">
-              Search
-            </button>
-          </form>
+          <!-- Search YouTube Videos OR Paste YouTube / Spotify Link -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <span id="ytKeyStatusBadge" class="text-[10px] font-semibold text-zinc-400">YouTube Search: <span class="text-amber-300">Setup Key</span></span>
+              <button id="toggleYtKeyPanelBtn" type="button" class="text-[10px] font-bold text-sky-400 hover:text-sky-300 transition">⚙️ YT API Key</button>
+            </div>
+            <div id="ytKeyPanel" class="hidden flex-col gap-1.5 p-2.5 rounded-2xl bg-black/70 border border-white/15">
+              <div class="text-[10px] text-zinc-300 leading-snug">
+                Paste your free <strong class="text-white">YouTube Data API v3 Key</strong> to search real YouTube videos directly here:
+              </div>
+              <div class="flex gap-1.5">
+                <input id="ytApiKeyInput" type="password" autocomplete="off" placeholder="AIzaSy..."
+                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-white/15 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400" />
+                <button id="saveYtKeyBtn" type="button"
+                  class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-400 text-black font-bold text-[11px] hover:brightness-110 transition">Save</button>
+              </div>
+            </div>
+            <form id="musicSearchForm" class="flex gap-1.5">
+              <input id="musicSearchInput" type="text" placeholder="Search YouTube song or paste YT / Spotify link..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-rose-400 transition" />
+              <button id="musicSearchBtn" type="submit"
+                class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-rose-400 text-black font-bold text-xs hover:brightness-110 transition">
+                Search
+              </button>
+            </form>
+          </div>
 
           <!-- Search Results List -->
           <div id="musicSearchResults" class="hidden flex-col gap-1.5 max-h-44 overflow-y-auto chat-scroll bg-black/50 rounded-2xl p-2 border border-white/10"></div>
@@ -1812,10 +1829,121 @@
         } catch (e) { return Promise.reject(e); }
       }
 
-      function renderMusicSearchResults(items) {
+      // Optional: Paste your free YouTube Data API v3 key below (locked to fungamexandzero.netlify.app/*)
+      // so both Sudhanshu & Riya get instant YouTube search without entering a key!
+      const DEFAULT_YT_API_KEY = '';
+      const YT_KEY_STORAGE = 'xzero_yt_api_key_v1';
+      const ytKeyStatusBadge = document.getElementById('ytKeyStatusBadge');
+      const toggleYtKeyPanelBtn = document.getElementById('toggleYtKeyPanelBtn');
+      const ytKeyPanel = document.getElementById('ytKeyPanel');
+      const ytApiKeyInput = document.getElementById('ytApiKeyInput');
+      const saveYtKeyBtn = document.getElementById('saveYtKeyBtn');
+
+      function getYouTubeApiKey() {
+        try {
+          const saved = (localStorage.getItem(YT_KEY_STORAGE) || '').trim();
+          if (saved) return saved;
+        } catch (e) {}
+        return (DEFAULT_YT_API_KEY || '').trim();
+      }
+
+      function updateYtKeyUI() {
+        const key = getYouTubeApiKey();
+        if (ytKeyStatusBadge) {
+          ytKeyStatusBadge.innerHTML = key
+            ? 'YouTube Search: <span class="text-emerald-400">Ready ✓</span>'
+            : 'YouTube Search: <span class="text-amber-300">Add Free Key</span>';
+        }
+        if (ytApiKeyInput && key && !ytApiKeyInput.value) {
+          ytApiKeyInput.value = key;
+        }
+      }
+
+      if (toggleYtKeyPanelBtn && ytKeyPanel) {
+        toggleYtKeyPanelBtn.addEventListener('click', function () {
+          const isHidden = ytKeyPanel.classList.contains('hidden');
+          ytKeyPanel.classList.toggle('hidden', !isHidden);
+          ytKeyPanel.classList.toggle('flex', isHidden);
+        });
+      }
+
+      if (saveYtKeyBtn && ytApiKeyInput) {
+        saveYtKeyBtn.addEventListener('click', function () {
+          const val = (ytApiKeyInput.value || '').trim();
+          try {
+            if (val) localStorage.setItem(YT_KEY_STORAGE, val);
+            else localStorage.removeItem(YT_KEY_STORAGE);
+          } catch (e) {}
+          updateYtKeyUI();
+          if (ytKeyPanel) {
+            ytKeyPanel.classList.add('hidden');
+            ytKeyPanel.classList.remove('flex');
+          }
+          showToast(val ? 'YouTube API Key saved! Search any song now.' : 'YouTube API Key cleared.');
+        });
+      }
+      updateYtKeyUI();
+
+      function fetchYouTubeVideos(q, apiKey) {
+        try {
+          const url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=6&q='
+            + encodeURIComponent(q)
+            + '&key=' + encodeURIComponent(apiKey);
+          return fetch(url)
+            .then(function (res) {
+              return res.json().then(function (json) {
+                if (!res.ok || (json && json.error)) {
+                  const msg = (json && json.error && json.error.message) ? json.error.message : 'YouTube API error';
+                  throw new Error(msg);
+                }
+                const list = (json && Array.isArray(json.items)) ? json.items : [];
+                return list.map(function (it) {
+                  const vid = it && it.id && it.id.videoId;
+                  const sn = it && it.snippet;
+                  if (!vid || !sn) return null;
+                  const thumb = (sn.thumbnails && ((sn.thumbnails.medium && sn.thumbnails.medium.url) || (sn.thumbnails.default && sn.thumbnails.default.url))) || '';
+                  return {
+                    kind: 'youtube',
+                    videoId: vid,
+                    title: decodeHtmlEntities(sn.title || 'YouTube Video'),
+                    artist: decodeHtmlEntities(sn.channelTitle || 'YouTube'),
+                    artwork: thumb,
+                    embedUrl: 'https://www.youtube.com/embed/' + vid + '?autoplay=1&playsinline=1&rel=0',
+                    watchUrl: 'https://www.youtube.com/watch?v=' + vid,
+                    isFull: true
+                  };
+                }).filter(Boolean);
+              });
+            });
+        } catch (e) {
+          return Promise.reject(e);
+        }
+      }
+
+      function renderMusicSearchResults(items, rawQuery, ytNotice) {
         musicSearchResults.innerHTML = '';
+        if (ytNotice) {
+          const noteEl = document.createElement('div');
+          noteEl.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-[10px] text-rose-200';
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = ytNotice;
+          noteEl.appendChild(msgSpan);
+          if (rawQuery) {
+            const ytLink = document.createElement('a');
+            ytLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(rawQuery);
+            ytLink.target = '_blank';
+            ytLink.rel = 'noopener';
+            ytLink.className = 'shrink-0 px-2 py-1 rounded-lg bg-rose-500 text-white font-bold hover:brightness-110 transition';
+            ytLink.textContent = 'YouTube ↗';
+            noteEl.appendChild(ytLink);
+          }
+          musicSearchResults.appendChild(noteEl);
+        }
         if (!items || !items.length) {
-          musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">No songs found. Try another name or paste a YouTube link for any full song.</div>';
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'text-xs text-zinc-400 text-center py-3';
+          emptyEl.textContent = 'No songs found. Try another name or paste a YouTube link.';
+          musicSearchResults.appendChild(emptyEl);
           return;
         }
         items.forEach(function (item) {
@@ -1827,7 +1955,9 @@
           const img = document.createElement('img');
           img.src = item.artwork || '';
           img.alt = '';
-          img.className = 'w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-800';
+          img.className = item.kind === 'youtube'
+            ? 'w-12 h-9 rounded-lg object-cover shrink-0 bg-zinc-800'
+            : 'w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-800';
           const txt = document.createElement('div');
           txt.className = 'min-w-0';
           const title = document.createElement('div');
@@ -1836,12 +1966,17 @@
           const metaRow = document.createElement('div');
           metaRow.className = 'flex items-center gap-1.5 min-w-0';
           const badge = document.createElement('span');
-          badge.className = item.isFull
-            ? 'shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase'
-            : 'shrink-0 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase';
-          badge.textContent = item.isFull
-            ? ('FULL' + (item.duration > 0 ? (' · ' + formatTime(item.duration)) : ''))
-            : '30s';
+          if (item.kind === 'youtube') {
+            badge.className = 'shrink-0 px-1.5 py-0.5 rounded bg-red-500/25 text-red-300 text-[9px] font-bold uppercase';
+            badge.textContent = 'YT FULL';
+          } else {
+            badge.className = item.isFull
+              ? 'shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase'
+              : 'shrink-0 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase';
+            badge.textContent = item.isFull
+              ? ('FULL' + (item.duration > 0 ? (' · ' + formatTime(item.duration)) : ''))
+              : '30s';
+          }
           const artist = document.createElement('span');
           artist.className = 'text-[10px] text-zinc-400 truncate';
           artist.textContent = item.artist || '';
@@ -1857,12 +1992,17 @@
           playBtn.className = 'shrink-0 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-rose-400 text-black text-[11px] font-bold';
           playBtn.textContent = state.connState === 'connected' ? '▶ Both' : '▶ Play';
           playBtn.addEventListener('click', function () {
-            playSharedOnlineTrack({
-              name: (item.title || 'Song') + (item.artist ? (' — ' + item.artist) : ''),
-              artist: item.artist || '',
-              artwork: item.artwork || '',
-              url: item.url
-            }, false);
+            if (item.kind === 'youtube') {
+              openSharedEmbed(item.embedUrl, item.title, false, item.watchUrl);
+              showToast('Playing YouTube video' + (state.connState === 'connected' ? ' for both!' : '!'));
+            } else {
+              playSharedOnlineTrack({
+                name: (item.title || 'Song') + (item.artist ? (' — ' + item.artist) : ''),
+                artist: item.artist || '',
+                artwork: item.artwork || '',
+                url: item.url
+              }, false);
+            }
             musicSearchResults.classList.add('hidden');
           });
 
@@ -1897,6 +2037,32 @@
         musicSearchResults.classList.remove('hidden');
         musicSearchResults.classList.add('flex');
 
+        const ytKey = getYouTubeApiKey();
+        if (ytKey) {
+          musicSearchResults.innerHTML = '<div class="text-xs text-zinc-400 text-center py-3">Searching YouTube videos...</div>';
+          fetchYouTubeVideos(q, ytKey)
+            .then(function (ytItems) {
+              renderMusicSearchResults(ytItems, q, '');
+            })
+            .catch(function (err) {
+              const reason = (err && err.message) ? err.message.slice(0, 70) : 'YouTube search error';
+              fetchFullSongsFromSaavn(q)
+                .then(function (items) { return (items && items.length) ? items : fetchPreviewFallbackFromItunes(q); })
+                .catch(function () { return fetchPreviewFallbackFromItunes(q); })
+                .then(function (items) {
+                  renderMusicSearchResults(items, q, 'YT Key issue (' + reason + ') — check ⚙️ YT API Key');
+                })
+                .catch(function () {
+                  renderMusicSearchResults([], q, 'YT Key issue: ' + reason);
+                });
+            })
+            .finally(function () {
+              musicSearchBtn.disabled = false;
+              musicSearchBtn.textContent = 'Search';
+            });
+          return;
+        }
+
         fetchFullSongsFromSaavn(q)
           .then(function (items) {
             if (items && items.length) return items;
@@ -1906,10 +2072,10 @@
             return fetchPreviewFallbackFromItunes(q);
           })
           .then(function (items) {
-            renderMusicSearchResults(items);
+            renderMusicSearchResults(items, q, 'Tip: Add a free ⚙️ YT API Key for direct YouTube video results');
           })
           .catch(function () {
-            musicSearchResults.innerHTML = '<div class="text-xs text-rose-300 text-center py-3">Could not reach song search. Paste a YouTube link for any full song or add an MP3!</div>';
+            renderMusicSearchResults([], q, 'Add a free ⚙️ YT API Key or open YouTube to copy a link:');
           })
           .finally(function () {
             musicSearchBtn.disabled = false;
